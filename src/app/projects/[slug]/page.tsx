@@ -32,6 +32,7 @@ export async function generateMetadata({
     openGraph: {
       title: `${project.name} | Nguyễn Gia Kiệt`,
       description: project.tagline.vi,
+      url: `/projects/${project.slug}`,
       type: "article",
     },
   };

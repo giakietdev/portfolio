@@ -32,9 +32,6 @@ export const metadata: Metadata = {
     template: "%s | Nguyễn Gia Kiệt",
   },
   description: vi.meta.description,
-  alternates: {
-    canonical: "/",
-  },
   openGraph: {
     type: "website",
     locale: "vi_VN",

@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import { ContactSection } from "@/components/sections/ContactSection";
 import { CraftSection } from "@/components/sections/CraftSection";
 import { FeaturedCaseStudies } from "@/components/sections/FeaturedCaseStudies";
@@ -12,6 +13,12 @@ import { fetchGitHubRepoStats, fetchMoreGitHubRepos } from "@/lib/github";
 import type { GitHubRepoStats } from "@/types/portfolio";
 
 export const revalidate = 86_400;
+
+export const metadata: Metadata = {
+  alternates: {
+    canonical: "/",
+  },
+};
 
 function extractFeaturedRepoNames(): string[] {
   const names = new Set<string>();
