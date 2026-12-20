@@ -53,7 +53,7 @@ export const en: Dictionary = {
       "WCAG AA Contrast Verified",
       "Anti-FOUC Light / Dark",
       "Atomic Commits & CI Gates",
-      "77+ GitHub Stars OSS",
+      "85+ GitHub Stars OSS",
     ],
   },
   work: {

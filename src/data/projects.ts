@@ -406,8 +406,8 @@ export const projects: ProjectCaseStudy[] = ProjectCaseStudySchema.array().parse
       en: "Creator and sole maintainer",
     },
     tagline: {
-      vi: "Engine tùy biến giao diện v2.0.1 đạt 60fps không dùng live blur qua Chrome DevTools Protocol (CDP), hỗ trợ 5 preset Dark/Light, video wallpaper cục bộ, Ambient FX, Anime Chibi Companions và Studio song ngữ EN/VI (77 stars, 8 forks).",
-      en: "Zero-live-blur 60fps CDP theme engine v2.0.1 and AI Agent Skill featuring 5 Dark/Light presets, local video wallpapers, opt-in Ambient FX, Anime Chibi Companions, and a bilingual EN/VI Studio (77 stars, 8 forks).",
+      vi: "Engine tùy biến giao diện v2.0.1 đạt 60fps không dùng live blur qua Chrome DevTools Protocol (CDP), hỗ trợ 5 preset Dark/Light, video wallpaper cục bộ, Ambient FX, Anime Chibi Companions và Studio song ngữ EN/VI (85 stars, 7 forks).",
+      en: "Zero-live-blur 60fps CDP theme engine v2.0.1 and AI Agent Skill featuring 5 Dark/Light presets, local video wallpapers, opt-in Ambient FX, Anime Chibi Companions, and a bilingual EN/VI Studio (85 stars, 7 forks).",
     },
     summary: {
       vi: "Kiến trúc v2.0 chia 7 module runtime biên dịch bằng bundler thuần Node.js >= 22 không phụ thuộc ngoài, tích hợp daemon WebSocket + loopback HTTP 206 media server, CLI chẩn đoán 5 lớp doctor.js và bộ cài 1-click cho Windows, macOS, Linux.",
@@ -476,7 +476,7 @@ export const projects: ProjectCaseStudy[] = ProjectCaseStudySchema.array().parse
           vi: "GitHub Stars",
           en: "GitHub Stars",
         },
-        value: "77+",
+        value: "85+",
         context: {
           vi: "Số liệu tự động đồng bộ từ GitHub API mỗi 24 giờ với mốc dự phòng đã xác minh (bản v2.0.1, giấy phép MIT).",
           en: "Synced automatically from the GitHub API every 24 hours with a verified fallback (v2.0.1 release, MIT License).",
@@ -488,7 +488,7 @@ export const projects: ProjectCaseStudy[] = ProjectCaseStudySchema.array().parse
           vi: "GitHub Forks",
           en: "GitHub Forks",
         },
-        value: "8+",
+        value: "7+",
         context: {
           vi: "Được cộng đồng lập trình viên fork, tùy biến preset và triển khai đa nền tảng.",
           en: "Forked and customized directly by developers across Windows, macOS, and Linux.",
@@ -510,8 +510,8 @@ export const projects: ProjectCaseStudy[] = ProjectCaseStudySchema.array().parse
     githubRepo: {
       owner: "giakietdev",
       repo: "antigravity-custom-theme-skill",
-      fallbackStars: 77,
-      fallbackForks: 8,
+      fallbackStars: 85,
+      fallbackForks: 7,
     },
   },
 ]);

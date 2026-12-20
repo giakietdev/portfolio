@@ -49,7 +49,7 @@ export const vi: Dictionary = {
       "Tương phản chuẩn WCAG AA",
       "Anti-FOUC Sáng / Tối",
       "Atomic Commits & CI Gate",
-      "77+ GitHub Stars Mã nguồn mở",
+      "85+ GitHub Stars Mã nguồn mở",
     ],
   },
   work: {

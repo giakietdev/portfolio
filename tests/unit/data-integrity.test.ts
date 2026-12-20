@@ -101,7 +101,8 @@ describe("Portfolio data integrity", () => {
     expect(vnitjobs?.metrics.some((m) => m.value.includes("42 tables"))).toBe(true);
     expect(travelvn?.metrics.some((m) => m.value.includes("319 tests + 4 E2E"))).toBe(true);
     expect(chemverse?.metrics.some((m) => m.value.includes("196 unit + 8 E2E"))).toBe(true);
-    expect(antigravity?.githubRepo?.fallbackStars).toBe(77);
+    expect(antigravity?.githubRepo?.fallbackStars).toBe(85);
+    expect(antigravity?.githubRepo?.fallbackForks).toBe(7);
     expect(vi.hero.verificationValue).toBe("1,050+ Automated Tests");
     expect(en.hero.verificationValue).toBe("1,050+ Automated Tests");
     expect(vi.hero.floatingMetricTests).toBe("1,090+ Tests");

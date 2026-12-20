@@ -61,7 +61,7 @@ export default function OpenGraphImage() {
               lineHeight: 1.45,
             }}
           >
-            TravelVN · VN.ITJobs v2 · ChemVerse VN · Antigravity Theme Skill (77+ Stars)
+            TravelVN · VN.ITJobs v2 · ChemVerse VN · Antigravity Theme Skill (85+ Stars)
           </div>
         </div>
 
