@@ -25,6 +25,12 @@ const eslintConfig = [
       ],
     },
   },
+  {
+    files: ["tests/unit/architecture.guard.test.ts"],
+    rules: {
+      "max-depth": "off",
+    },
+  },
 ];
 
 export default eslintConfig;
