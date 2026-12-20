@@ -67,16 +67,16 @@ export const skillGroups: SkillGroup[] = SkillGroupSchema.array().parse([
       en: "Backend, database design, and reliability",
     },
     summary: {
-      vi: "Thiết kế luồng dữ liệu có kiểm tra đầu vào chặt chẽ, tối ưu chỉ mục trên PostgreSQL lẫn MongoDB và bảo vệ đường biên xác thực RBAC.",
-      en: "Designing validated API contracts, tuning PostgreSQL and MongoDB indexes, and enforcing explicit RBAC authentication boundaries.",
+      vi: "Thiết kế luồng dữ liệu có kiểm tra đầu vào chặt chẽ, tối ưu chỉ mục trên PostgreSQL (Drizzle ORM, Prisma, Supabase RLS) lẫn MongoDB ESR và bảo vệ đường biên xác thực RBAC.",
+      en: "Designing validated API contracts, tuning PostgreSQL (Drizzle ORM, Prisma, Supabase RLS) and MongoDB ESR indexes, and enforcing explicit RBAC authentication boundaries.",
     },
     items: [
       "Node.js",
-      "PostgreSQL · Prisma",
-      "MongoDB · IXSCAN",
-      "REST API",
+      "PostgreSQL · Drizzle & Prisma",
+      "Supabase · 100% RLS",
+      "MongoDB · ESR IXSCAN",
       "Zod",
-      "RBAC Security",
+      "RBAC & Better Auth",
     ],
   },
   {

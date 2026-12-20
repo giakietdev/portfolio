@@ -69,7 +69,7 @@ export interface Dictionary {
     verificationValue: string;
     verificationNote: string;
     floatingMetricTests: string;
-    floatingMetricLatency: string;
+    floatingMetricDatabase: string;
   };
   marquee: {
     sectionLabel: string;

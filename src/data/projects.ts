@@ -19,8 +19,8 @@ export const projects: ProjectCaseStudy[] = ProjectCaseStudySchema.array().parse
       en: "Tour booking platform featuring multi-filter itinerary search, last-minute deals, wishlist and checkout flows, VietQR payment, and an AI travel assistant.",
     },
     summary: {
-      vi: "Xây dựng trọn vẹn từ giao diện khám phá tour độ tin cậy cao với nhận diện 3B, Member Splash 60fps và AI streaming (@google/genai) đến lược đồ PostgreSQL/Prisma chuẩn hóa SSOT, bảo chứng bởi 154 Vitest unit tests (10 suites), 129 kịch bản 5-Tier API E2E, 4 Playwright specs và benchmark EXPLAIN (ANALYZE, BUFFERS).",
-      en: "Built end-to-end from a high-trust travel storefront with adaptive 3B branding, 60fps Member Splash, and @google/genai SSE streaming to a modular SSOT PostgreSQL/Prisma data layer, backed by 154 Vitest unit tests (10 suites), 129 5-Tier API E2E cases, 4 Playwright specs, and EXPLAIN (ANALYZE, BUFFERS) benchmarks.",
+      vi: "Xây dựng trọn vẹn từ giao diện khám phá tour độ tin cậy cao với nhận diện 3B, Member Splash 60fps và AI streaming (@google/genai) đến lược đồ PostgreSQL/Prisma chuẩn hóa SSOT (v1.1.0), bảo chứng bởi 186 Vitest unit tests, 133 kịch bản 5-Tier API E2E, 4 Playwright browser E2E specs và benchmark EXPLAIN (ANALYZE, BUFFERS).",
+      en: "Built end-to-end from a high-trust travel storefront with adaptive 3B branding, 60fps Member Splash, and @google/genai SSE streaming to a modular SSOT PostgreSQL/Prisma data layer (v1.1.0), backed by 186 Vitest unit tests, 133 5-Tier API E2E cases, 4 Playwright browser E2E specs, and EXPLAIN (ANALYZE, BUFFERS) benchmarks.",
     },
     problem: {
       vi: "Các trang đặt tour du lịch thường bị nặng giao diện, khó theo dõi số chỗ còn lại của tour giờ chót và thiếu đồng bộ giữa trạng thái giỏ hàng, mã ưu đãi với dữ liệu đơn đặt chỗ.",
@@ -44,8 +44,8 @@ export const projects: ProjectCaseStudy[] = ProjectCaseStudySchema.array().parse
         en: "Integrated wishlist persistence, booking lookup, VietQR transfer checkout, a streamlined 4-item Mega-Menu with a 60fps Coastal Teal Member Splash Screen, and SSE AI itinerary streaming via the @google/genai Interactions API.",
       },
       {
-        vi: "Xây dựng bộ kiểm thử đa tầng gồm 154 Vitest unit tests (10 suites), 129 kịch bản 5-Tier API E2E và 4 Playwright browser E2E specs (Desktop & Mobile Chrome), kết hợp đo PostgreSQL EXPLAIN (ANALYZE, BUFFERS) cho 6 truy vấn OTA cốt lõi và modular hóa sạch lớp Backend/Admin/Client theo SSOT.",
-        en: "Built a multi-layer automated suite with 154 Vitest unit tests (10 suites), 129 5-Tier API E2E cases, and 4 Playwright browser E2E specs (Desktop & Mobile Chrome), alongside PostgreSQL EXPLAIN (ANALYZE, BUFFERS) benchmarks for 6 core OTA queries and modular SSOT architecture across Backend, Admin, and Client layers.",
+        vi: "Xây dựng bộ kiểm thử đa tầng gồm 186 Vitest unit tests, 133 kịch bản 5-Tier API E2E và 4 Playwright browser E2E specs (Desktop & Mobile Chrome), kết hợp đo PostgreSQL EXPLAIN (ANALYZE, BUFFERS) cho 6 truy vấn OTA cốt lõi và modular hóa sạch lớp Backend/Admin/Client theo SSOT.",
+        en: "Built a multi-layer automated suite with 186 Vitest unit tests, 133 5-Tier API E2E cases, and 4 Playwright browser E2E specs (Desktop & Mobile Chrome), alongside PostgreSQL EXPLAIN (ANALYZE, BUFFERS) benchmarks for 6 core OTA queries and modular SSOT architecture across Backend, Admin, and Client layers.",
       },
     ],
     architectureDecisions: [
@@ -85,10 +85,10 @@ export const projects: ProjectCaseStudy[] = ProjectCaseStudySchema.array().parse
           vi: "Kiểm thử tự động",
           en: "Automated test suite",
         },
-        value: "280+ cases + 4 E2E",
+        value: "319 tests + 4 E2E",
         context: {
-          vi: "Gồm 154 Vitest unit tests (10 suites), 129 kịch bản 5-Tier API E2E và 4 Playwright browser E2E specs (Desktop & Mobile) chạy kiểm chứng toàn luồng đặt tour.",
-          en: "154 Vitest unit tests (10 suites), 129 5-Tier API E2E cases, and 4 Playwright browser E2E specs (Desktop & Mobile) verifying end-to-end booking flows.",
+          vi: "Gồm 186 Vitest unit tests, 133 kịch bản 5-Tier API E2E và 4 Playwright browser E2E specs (Desktop & Mobile) chạy kiểm chứng toàn luồng đặt tour (bản v1.1.0).",
+          en: "186 Vitest unit tests, 133 5-Tier API E2E cases, and 4 Playwright browser E2E specs (Desktop & Mobile) verifying end-to-end booking flows (v1.1.0).",
         },
         verified: true,
       },
@@ -132,99 +132,110 @@ export const projects: ProjectCaseStudy[] = ProjectCaseStudySchema.array().parse
   },
   {
     slug: "vn-itjobs",
-    name: "VN.ITJobs",
-    year: "10/2026",
+    name: "VN.ITJobs v2",
+    year: "12/2026",
     category: {
-      vi: "Nền tảng tuyển dụng IT và việc làm Developer Việt Nam",
-      en: "Full-stack Vietnam IT recruitment platform",
+      vi: "Nền tảng tuyển dụng IT, đánh giá công ty xác thực & Gemini AI",
+      en: "Full-stack Vietnam IT recruitment, verified reviews & Gemini AI platform",
     },
     role: {
       vi: "Full-Stack Web Engineer",
       en: "Full-Stack Web Engineer",
     },
     tagline: {
-      vi: "Nền tảng tuyển dụng IT tích hợp AI Matching đối chiếu CV PDF với mô tả công việc, lọc đa tiêu chí, tra cứu lương thị trường và đồng bộ lịch phỏng vấn .ics.",
-      en: "IT recruitment platform combining PDF CV-to-JD AI matching, multi-criteria filtering, market salary lookup, and .ics interview calendar sync.",
+      vi: "Nền tảng tuyển dụng IT thế hệ mới trên Next.js 16 và PostgreSQL 16 (42 bảng 100% Supabase RLS), tích hợp Better Auth 2FA, Gemini AI Suite, Blind-Vault Verified Reviews và 3D Puppet Dev-Bot.",
+      en: "Next-generation IT recruitment platform built on Next.js 16 and PostgreSQL 16 (42 tables with 100% Supabase RLS), integrating Better Auth 2FA, Gemini AI Suite, Blind-Vault Verified Reviews, and 3D Puppet Dev-Bot.",
     },
     summary: {
-      vi: "Vận hành trên tên miền riêng vnitjobs.me dưới dạng ứng dụng Express/Pug SSR kiêm Installable PWA, đạt độ trễ truy vấn MongoDB 1–5 ms trên 10,000 tin tuyển dụng (IXSCAN, 0 COLLSCAN) và kiểm chứng bằng 754 Jest test cases (67 suites) cùng 4 Playwright E2E specs (5 lượt chạy Desktop & Mobile).",
-      en: "Operated live on vnitjobs.me as an Express/Pug SSR platform and Installable PWA, achieving 1–5 ms MongoDB query latency across 10,000 listings (IXSCAN, 0 COLLSCAN) and verified by 754 Jest test cases (67 suites) plus 4 Playwright E2E specs (5 Desktop & Mobile runs).",
+      vi: "Vận hành bản v2.9-B trên tên miền vnitjobs.me bằng Next.js 16, Drizzle ORM trên PostgreSQL 16 (Supabase 42 bảng 100% RLS), Better Auth 2FA và Upstash Redis, bảo chứng bởi 521 Vitest tests (69 files) cùng 25 Playwright E2E specs (546 tổng).",
+      en: "Running release v2.9-B live on vnitjobs.me with Next.js 16, Drizzle ORM over PostgreSQL 16 (42 Supabase tables with 100% RLS), Better Auth 2FA, and Upstash Redis, verified by 521 Vitest tests (69 files) plus 25 Playwright E2E specs (546 total).",
     },
     problem: {
-      vi: "Ứng viên IT mất nhiều thời gian rà từng tin tuyển dụng theo kỹ năng, mức lương và địa điểm, trong khi hệ thống tuyển dụng phải bảo vệ chặt đường biên RBAC và tránh quét toàn bảng (COLLSCAN) khi tập dữ liệu tăng lớn.",
-      en: "Software engineers waste hours sifting through listings by stack, salary, and city, while recruitment platforms must enforce strict RBAC boundaries and avoid full collection scans (COLLSCAN) as listings scale.",
+      vi: "Thị trường tuyển dụng IT Việt Nam thường thiếu minh bạch ở phần đánh giá doanh nghiệp (dễ bị spam hoặc trả đũa nội bộ), quy trình đối chiếu CV thủ công tốn thời gian, còn kiến trúc đa vai trò nếu không khóa chặt quyền ở tầng cơ sở dữ liệu rất dễ phát sinh rò rỉ dữ liệu giữa ứng viên và nhà tuyển dụng.",
+      en: "Vietnam IT recruitment suffers from unverified company reviews prone to spam or retaliation, slow manual CV screening, and multi-tenant authorization leaks when role isolation is not enforced down to the database layer.",
     },
     solution: {
-      vi: "Xây dựng ứng dụng Express + Pug SSR + Tailwind CSS v4 trên MongoDB tối ưu chỉ mục ghép (IXSCAN, 0 COLLSCAN) hỗ trợ lọc việc làm đa chiều, tích hợp AI Matching phân tích CV PDF, xuất lịch phỏng vấn .ics, nhận diện logo vector A1 và trải nghiệm Installable PWA (offline fallback, CSS View Transitions, standalone splash).",
-      en: "Built an Express, Pug SSR, and Tailwind CSS v4 platform on MongoDB tuned with compound indexes (IXSCAN, 0 COLLSCAN) supporting multi-criteria job filtering, PDF CV AI matching, downloadable .ics interview invites, A1 vector brand identity, and an Installable PWA (offline fallback, CSS View Transitions, standalone splash).",
+      vi: "Nâng cấp toàn diện lên kiến trúc Next.js 16 App Router + PostgreSQL 16 (Drizzle ORM) với 42 bảng bật 100% Supabase RLS, xác thực Better Auth 2FA kết hợp Upstash Redis secondary storage, bộ công cụ Gemini AI Suite có bounded timeout, đánh giá công ty ẩn danh Blind-Vault Verified Reviews và trợ lý tương tác 3D Puppet Dev-Bot.",
+      en: "Re-architected on Next.js 16 App Router and PostgreSQL 16 (Drizzle ORM) across 42 tables enforcing 100% Supabase RLS, Better Auth 2FA backed by Upstash Redis secondary storage, a bounded-timeout Gemini AI Suite, Blind-Vault Verified Reviews, and an interactive 3D Puppet Dev-Bot.",
     },
     engineeringFocus: [
       {
-        vi: "Thiết kế chỉ mục ghép trên MongoDB giúp bộ lọc đa tiêu chí (thành phố, từ khóa, chuyên môn, kỹ năng) đạt độ trễ 1–5 ms trên tập benchmark 10,000 tin tuyển dụng với IXSCAN và 0 COLLSCAN.",
-        en: "Engineered compound MongoDB indexes so multi-criteria filtering (city, keyword, engineering track, tech stack) sustains 1–5 ms latency across 10,000 benchmarked postings using IXSCAN with 0 COLLSCAN.",
+        vi: "Thiết kế 42 bảng PostgreSQL 16 với Drizzle ORM trên Supabase đạt 100% Row Level Security (RLS), tách kiểm tra quyền đa bảng qua hàm SECURITY DEFINER an toàn và dùng node-postgres (pg.Pool) có bounded timeout để chạy ổn định dưới tải cao qua Supavisor Transaction Pooler.",
+        en: "Architected 42 PostgreSQL 16 tables with Drizzle ORM on Supabase enforcing 100% Row Level Security (RLS), isolating cross-table policy checks in SECURITY DEFINER helpers and using node-postgres (pg.Pool) with bounded timeouts for stable Supavisor Transaction Pooler concurrency.",
       },
       {
-        vi: "Xây dựng luồng xác thực phân quyền RBAC giữa ứng viên/nhà tuyển dụng, đối chiếu CV PDF và đồng bộ lịch phỏng vấn .ics, kiểm chứng bởi 754 Jest test cases (67 suites, gồm RBAC và red-team security) cùng 4 Playwright E2E specs (5 lượt chạy Desktop & Mobile).",
-        en: "Built candidate/recruiter RBAC auth, PDF CV AI matching, and .ics calendar sync, verified by 754 Jest test cases across 67 suites (including RBAC and red-team security) plus 4 Playwright E2E specs (5 Desktop & Mobile runs).",
+        vi: "Triển khai xác thực Better Auth 2FA, thu hồi phiên tức thì trên Upstash Redis secondary storage, và cơ chế đánh giá doanh nghiệp xác thực ẩn danh Blind-Vault Verified Reviews tách riêng lớp Server Action mỏng khỏi Service DI để chặn lộ tham số nội bộ.",
+        en: "Implemented Better Auth 2FA with instant session revocation on Upstash Redis secondary storage, alongside Blind-Vault Verified Reviews separating thin Zod-validated Server Actions from testable service layers to prevent internal RPC parameter exposure.",
       },
       {
-        vi: "Nâng cấp trải nghiệm Installable PWA (offline fallback, CSS View Transitions cô lập cho chế độ standalone, thanh tiến trình GPU, màn hình splash) cùng kiến trúc facade/SSOT sạch, cổng ESLint CI 0 cảnh báo (--max-warnings 0) và vận hành Docker trên tên miền vnitjobs.me.",
-        en: "Shipped an Installable PWA (offline fallback, standalone-scoped CSS View Transitions, GPU progress bar, brand splash) alongside clean facade/SSOT modularization, a zero-warning ESLint CI gate (--max-warnings 0), and Dockerized live operations on vnitjobs.me.",
+        vi: "Tích hợp Gemini AI Suite (bounded timeout, attempts: 1, deterministic fallback) cùng giao diện tương tác 3D Puppet Dev-Bot, kiểm chứng bởi 521 Vitest tests trên 69 files và 25 Playwright E2E specs (546 tổng) cho bản phát hành v2.9-B trên vnitjobs.me.",
+        en: "Integrated the Gemini AI Suite (bounded timeouts, attempts: 1, deterministic fallback) and an interactive 3D Puppet Dev-Bot, verified by 521 Vitest tests across 69 files plus 25 Playwright E2E specs (546 total) for release v2.9-B on vnitjobs.me.",
       },
     ],
     architectureDecisions: [
       {
         title: {
-          vi: "Chỉ mục ghép MongoDB (IXSCAN, 0 COLLSCAN) thay vì lọc phía client hoặc quét toàn bảng",
-          en: "MongoDB compound indexing (IXSCAN, 0 COLLSCAN) over collection scans",
+          vi: "PostgreSQL 16 (Drizzle ORM) với 42 bảng 100% Supabase RLS và pg.Pool thay cho kiến trúc MongoDB v1",
+          en: "PostgreSQL 16 (Drizzle ORM) with 42 tables at 100% Supabase RLS and pg.Pool over v1 MongoDB",
         },
         rationale: {
-          vi: "Giữ kích thước phản hồi gọn nhẹ và đảm bảo truy vấn lọc nhiều chiều trên 10,000 tin tuyển dụng duy trì ổn định trong khoảng 1–5 ms mà không rơi vào COLLSCAN.",
-          en: "Keeps network payloads compact and guarantees multi-predicate filtering across 10,000 job postings stays within 1–5 ms without falling back to COLLSCAN.",
+          vi: "Mô hình tuyển dụng v2 đòi hỏi ràng buộc quan hệ chặt cho hồ sơ, đánh giá Blind-Vault, tổ chức tuyển dụng và phòng vệ chiều sâu ở tầng DB bằng 100% RLS; dùng node-postgres (pg.Pool) tránh lỗi pipelining qua Supavisor Transaction Pooler trên Vercel Serverless.",
+          en: "v2 workflows require strict relational integrity across candidate profiles, Blind-Vault reviews, and organizations with defense-in-depth at the database layer via 100% RLS; node-postgres (pg.Pool) eliminates extended-query pipelining stalls through Supavisor on Vercel Serverless.",
         },
         tradeoff: {
-          vi: "Chỉ mục ghép làm tăng chi phí ghi và dung lượng RAM cho B-Tree index, đòi hỏi sắp xếp đúng thứ tự khóa ESR (Equality, Sort, Range) theo mẫu truy vấn thật.",
-          en: "Compound indexes add write amplification and RAM overhead on index trees, requiring careful ESR (Equality, Sort, Range) key ordering matched to real query shapes.",
+          vi: "Tăng kỷ luật viết migration SQL và kiểm thử RLS với role NOBYPASSRLS, đổi lại loại bỏ nguy cơ rò rỉ dữ liệu chéo tenant ngay cả khi tầng ứng dụng có sai sót.",
+          en: "Demands disciplined SQL migrations and NOBYPASSRLS policy testing in exchange for tenant isolation that holds even if application middleware slips.",
         },
       },
       {
         title: {
-          vi: "Đường biên RBAC phía server kết hợp 67 Jest suites gồm cả kịch bản red-team security",
-          en: "Server-enforced RBAC boundary backed by 67 Jest suites including red-team security",
+          vi: "Better Auth 2FA + Upstash Redis secondary storage và Gemini AI Suite có bounded timeout",
+          en: "Better Auth 2FA on Upstash Redis secondary storage and bounded-timeout Gemini AI Suite",
         },
         rationale: {
-          vi: "Giữ các trang danh sách việc làm và công ty tải nhanh, thân thiện SEO nhờ Express/Pug SSR, đồng thời chặn truy cập chéo vai trò ở tầng server và khóa chặt bằng 754 Jest test cases cùng 4 Playwright E2E specs (5 lượt chạy Desktop & Mobile).",
-          en: "Keeps public listings fast and indexable via Express/Pug SSR while enforcing strict role isolation on mutations, continuously verified by 754 Jest test cases (including red-team security) and 4 Playwright E2E specs (5 Desktop & Mobile runs).",
+          vi: "Lưu trạng thái phiên trên Upstash Redis giúp thu hồi session tức thì khi khóa tài khoản và giảm tải đọc DB, còn khóa trần timeout với attempts: 1 và fallback giúp các luồng AI không bao giờ treo serverless khi upstream quá tải.",
+          en: "Storing active sessions in Upstash Redis enables immediate revocation on account bans with lower DB read load, while strict timeouts, attempts: 1, and deterministic fallbacks prevent serverless hangs during upstream AI spikes.",
         },
         tradeoff: {
-          vi: "Tăng kỷ luật cập nhật bộ test mỗi khi thay đổi quyền hạn hoặc cấu trúc API, đổi lại loại bỏ rủi ro rò rỉ dữ liệu âm thầm giữa ứng viên và nhà tuyển dụng.",
-          en: "Requires updating security and RBAC test suites whenever endpoints evolve, eliminating silent authorization regressions between candidates and employers.",
+          vi: "Phải đồng bộ chặt cơ chế thu hồi phiên trực tiếp trên Redis và duy trì đường fallback rõ ràng cho mọi tính năng AI thay vì trông chờ SDK tự retry.",
+          en: "Requires explicit Redis-layer session revocation and dedicated fallback UX paths instead of relying on implicit SDK retries.",
         },
       },
     ],
-    stack: ["Node.js", "Express", "Pug SSR", "Tailwind CSS", "MongoDB", "PWA", "Docker", "Jest", "Playwright"],
+    stack: [
+      "Next.js 16",
+      "TypeScript",
+      "PostgreSQL 16",
+      "Drizzle ORM",
+      "Supabase RLS",
+      "Better Auth",
+      "Upstash Redis",
+      "Gemini AI",
+      "Vitest",
+      "Playwright",
+    ],
     metrics: [
       {
         label: {
-          vi: "Kiểm thử tự động & bảo mật",
-          en: "Automated & security tests",
+          vi: "Kiểm thử tự động & E2E",
+          en: "Automated & E2E tests",
         },
-        value: "754 Jest + 5 E2E",
+        value: "521 Vitest + 25 E2E",
         context: {
-          vi: "754 Jest test cases trên 67 suites (gồm RBAC và red-team security) cùng 4 Playwright E2E specs (5 lượt chạy Desktop & Mobile).",
-          en: "754 Jest test cases across 67 suites (covering RBAC and red-team security) plus 4 Playwright E2E specs (5 Desktop & Mobile runs).",
+          vi: "521 Vitest tests trên 69 files (gồm RBAC, RLS và red-team security) cùng 25 Playwright E2E specs (546 tổng).",
+          en: "521 Vitest tests across 69 files (covering RBAC, RLS, and red-team security) plus 25 Playwright E2E specs (546 total).",
         },
         verified: true,
       },
       {
         label: {
-          vi: "Độ trễ truy vấn MongoDB",
-          en: "MongoDB query latency",
+          vi: "Cơ sở dữ liệu & Bảo mật RLS",
+          en: "Database & RLS security",
         },
-        value: "1–5 ms",
+        value: "42 tables · 100% RLS",
         context: {
-          vi: "Benchmark 10,000 tin tuyển dụng trên MongoDB sử dụng IXSCAN, đạt 0 COLLSCAN.",
-          en: "Benchmarked across 10,000 MongoDB job postings using IXSCAN with 0 COLLSCAN.",
+          vi: "42 bảng PostgreSQL 16 chuẩn hóa bằng Drizzle ORM trên Supabase với 100% Row Level Security và Better Auth 2FA.",
+          en: "42 PostgreSQL 16 tables modeled with Drizzle ORM on Supabase enforcing 100% Row Level Security and Better Auth 2FA.",
         },
         verified: true,
       },
@@ -235,8 +246,8 @@ export const projects: ProjectCaseStudy[] = ProjectCaseStudySchema.array().parse
         },
         value: "vnitjobs.me",
         context: {
-          vi: "Nền tảng tuyển dụng IT full-stack đang hoạt động thực tế cùng AI Matching và cổng /docs.",
-          en: "Full-stack IT job platform live on a custom domain with AI matching and a /docs portal.",
+          vi: "Phiên bản v2.9-B đang hoạt động thực tế với Gemini AI Suite, Blind-Vault Verified Reviews và 3D Puppet Dev-Bot.",
+          en: "Release v2.9-B live on a custom domain with the Gemini AI Suite, Blind-Vault Verified Reviews, and 3D Puppet Dev-Bot.",
         },
         verified: true,
       },
@@ -248,8 +259,8 @@ export const projects: ProjectCaseStudy[] = ProjectCaseStudySchema.array().parse
     preview: {
       image: "/images/projects/vnitjobs.webp",
       alt: {
-        vi: "Ảnh chụp thực tế giao diện nền tảng tuyển dụng IT VN.ITJobs",
-        en: "Live desktop interface capture of the VN.ITJobs recruitment platform",
+        vi: "Ảnh chụp thực tế giao diện nền tảng tuyển dụng IT VN.ITJobs v2",
+        en: "Live desktop interface capture of the VN.ITJobs v2 recruitment platform",
       },
       aspect: "16/10",
     },
@@ -271,8 +282,8 @@ export const projects: ProjectCaseStudy[] = ProjectCaseStudySchema.array().parse
       en: "Three-portal EdTech platform combining interactive Three.js 3D molecular labs, THPT 2025 exam grading, single-device session locking, live proctoring, Socratic AI, and an MCP server.",
     },
     summary: {
-      vi: "Vận hành với 41 trang, 58 API routes và 16 Prisma models trên PostgreSQL 16, tích hợp Edge Nonce CSP 128-bit, Upstash Redis REST, Vercel Blob và 120 automated tests.",
-      en: "Engineered across 41 pages, 58 API routes, and 16 Prisma models on PostgreSQL 16, featuring 128-bit Edge Nonce CSP, Upstash Redis REST, Vercel Blob storage, and 120 automated tests.",
+      vi: "Vận hành Milestone 2 với 41 trang, 58 API routes và 16 Prisma models trên PostgreSQL 16, tích hợp Edge Nonce CSP 128-bit, Upstash Redis REST, Vercel Blob, 196 unit tests (50 suites) và 8/8 Playwright Chromium E2E.",
+      en: "Running Milestone 2 across 41 pages, 58 API routes, and 16 Prisma models on PostgreSQL 16, featuring 128-bit Edge Nonce CSP, Upstash Redis REST, Vercel Blob storage, 196 unit tests (50 suites), and 8/8 Playwright Chromium E2E.",
     },
     problem: {
       vi: "Học sinh THPT khó hình dung cấu trúc phân tử không gian 3D và luyện đúng cấu trúc đề thi THPT 2025 mới (3 phần chấm lũy tiến), trong khi lớp thi trực tuyến thường thiếu cơ chế chống chia sẻ tài khoản và giám sát gian lận theo thời gian thực.",
@@ -296,8 +307,8 @@ export const projects: ProjectCaseStudy[] = ProjectCaseStudySchema.array().parse
         en: "Hardened Edge security with WebCrypto HS256 JWTs, per-request 128-bit Nonce CSP, Single-Device Session Locking via SSE Kick-out and Upstash Redis REST, plus zero-SDK Sentry HTTP Envelope observability.",
       },
       {
-        vi: "Mở sẵn tri thức Hóa học cho AI Agent qua Streamable HTTP MCP Server (/.well-known/mcp), đặc tả OpenAPI 3.1, CLI npx chemverse-vn, Docker standalone và 120 automated tests (32 suites) trên GitHub Actions CI.",
-        en: "Exposed machine-readable chemistry tooling via a Streamable HTTP MCP Server (/.well-known/mcp), OpenAPI 3.1 spec, npx chemverse-vn CLI, Docker standalone builds, and 120 automated tests across 32 CI suites.",
+        vi: "Mở sẵn tri thức Hóa học cho AI Agent qua Streamable HTTP MCP Server (/.well-known/mcp), đặc tả OpenAPI 3.1, CLI npx chemverse-vn, Docker standalone cùng 196 unit tests (50 suites) và 8/8 Playwright Chromium E2E trên GitHub Actions CI.",
+        en: "Exposed machine-readable chemistry tooling via a Streamable HTTP MCP Server (/.well-known/mcp), OpenAPI 3.1 spec, npx chemverse-vn CLI, Docker standalone builds, 196 unit tests (50 suites), and 8/8 Playwright Chromium E2E in GitHub Actions CI.",
       },
     ],
     architectureDecisions: [
@@ -337,10 +348,10 @@ export const projects: ProjectCaseStudy[] = ProjectCaseStudySchema.array().parse
           vi: "Kiểm thử tự động",
           en: "Automated tests",
         },
-        value: "120 tests",
+        value: "196 unit + 8 E2E",
         context: {
-          vi: "120 test case trên 32 bộ kiểm thử mock hoàn toàn DB chạy trong GitHub Actions CI cùng typecheck, lint và next build.",
-          en: "120 automated test cases across 32 database-mocked suites verified in GitHub Actions CI alongside typecheck, lint, and next build.",
+          vi: "196 unit tests trên 50 suites mock hoàn toàn DB cùng 8/8 Playwright Chromium E2E chạy trong GitHub Actions CI (Milestone 2).",
+          en: "196 database-mocked unit tests across 50 suites plus 8/8 Playwright Chromium E2E specs verified in GitHub Actions CI (Milestone 2).",
         },
         verified: true,
       },

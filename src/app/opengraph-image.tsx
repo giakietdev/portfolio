@@ -61,7 +61,7 @@ export default function OpenGraphImage() {
               lineHeight: 1.45,
             }}
           >
-            TravelVN · VN.ITJobs · ChemVerse VN · Antigravity Theme Skill (77+ Stars)
+            TravelVN · VN.ITJobs v2 · ChemVerse VN · Antigravity Theme Skill (77+ Stars)
           </div>
         </div>
 
@@ -76,7 +76,7 @@ export default function OpenGraphImage() {
             color: "#52525B",
           }}
         >
-          <span>HCMUTE K24 · 1,157+ Automated Tests · Ho Chi Minh City</span>
+          <span>HCMUTE K24 · 1,050+ Automated Tests · Ho Chi Minh City</span>
           <span style={{ color: "#C2410C", fontWeight: 600 }}>
             giakiet2210.work@gmail.com
           </span>

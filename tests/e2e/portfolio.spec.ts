@@ -94,6 +94,36 @@ test.describe("Portfolio E2E verification", () => {
     await expect(page.getByRole("heading", { level: 1 })).toHaveText("ChemVerse VN");
   });
 
+  test("emits route-specific canonical URLs on Home and Case Study routes (PM-001)", async ({
+    page,
+  }) => {
+    await page.goto("/");
+    const homeCanonical = await page
+      .locator('link[rel="canonical"]')
+      .getAttribute("href");
+    expect(homeCanonical).toBeTruthy();
+    expect(new URL(homeCanonical!, "http://localhost:3000").pathname).toBe("/");
+
+    await page.goto("/projects/vn-itjobs");
+    await expect(page.getByRole("heading", { level: 1 })).toHaveText("VN.ITJobs v2");
+
+    const projectCanonical = await page
+      .locator('link[rel="canonical"]')
+      .getAttribute("href");
+    expect(projectCanonical).toBeTruthy();
+    expect(new URL(projectCanonical!, "http://localhost:3000").pathname).toBe(
+      "/projects/vn-itjobs"
+    );
+
+    const projectOgUrl = await page
+      .locator('meta[property="og:url"]')
+      .getAttribute("content");
+    expect(projectOgUrl).toBeTruthy();
+    expect(new URL(projectOgUrl!, "http://localhost:3000").pathname).toBe(
+      "/projects/vn-itjobs"
+    );
+  });
+
   test("operates Bento mini-widgets and Ctrl+K Command Palette cleanly", async ({
     page,
   }) => {
@@ -214,6 +244,17 @@ test.describe("Portfolio E2E verification", () => {
 
     const heading = page.getByRole("heading", { level: 1 });
     const primaryCta = page.locator('section#top a[href="#work"]');
+
+    // Wait for `.pf-page-enter` (220ms) to settle before taking baseline boundingBox
+    await page.evaluate(async () => {
+      const enterNode = document.querySelector(".pf-page-enter");
+      if (enterNode) {
+        await Promise.all(
+          enterNode.getAnimations().map((anim) => anim.finished.catch(() => undefined))
+        );
+      }
+    });
+    await page.waitForTimeout(300);
 
     await expect(heading).toContainText("sắc nét");
     const boxBefore = await primaryCta.boundingBox();

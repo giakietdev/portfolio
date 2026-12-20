@@ -315,7 +315,7 @@ export function HeroStage({ portraitSrc, isRealPortrait }: HeroStageProps) {
                 className="pf-parallax-pill-b pointer-events-none absolute -left-2 bottom-14 z-10 hidden items-center gap-2 rounded-full border border-hairline bg-elevated/95 px-3 py-1.5 text-[12px] font-semibold text-ink shadow-sm backdrop-blur-sm tabular-nums-strict sm:flex lg:-left-4"
               >
                 <span className="h-2 w-2 rounded-full bg-accent-sky" />
-                <span>{dict.hero.floatingMetricLatency}</span>
+                <span>{dict.hero.floatingMetricDatabase}</span>
               </div>
 
               <div className="pf-parallax-card group case-study-frame overflow-hidden rounded-2xl border border-hairline bg-elevated p-2.5">
@@ -441,7 +441,7 @@ export function HeroStage({ portraitSrc, isRealPortrait }: HeroStageProps) {
               {profile.role[locale]}
             </dd>
             <dd className="mt-0.5 text-[13px] text-ink-muted">
-              Next.js · TypeScript · PostgreSQL · MongoDB
+              Next.js · TypeScript · PostgreSQL · Supabase
             </dd>
           </div>
         </dl>
