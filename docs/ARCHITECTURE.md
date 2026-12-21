@@ -23,10 +23,10 @@ flowchart LR
 
 | Đường dẫn | Trách nhiệm chính |
 | :--- | :--- |
-| `src/app/layout.tsx` | Root layout, chỉ khai báo `metadataBase` (không đặt `alternates.canonical` để tuân thủ `PM-001`), nạp `Be Vietnam Pro` (`600`, `700`) + `Inter` (`400`–`700`) qua `next/font/google` (không tải `JetBrains Mono`), script anti-FOUC đồng bộ `<meta name="color-scheme">` + `data-theme`, JSON-LD `Person`, mount `<RouteProgressBar />` và `LocaleProvider`. |
+| `src/app/layout.tsx` | Root layout, chỉ khai báo `metadataBase` (không đặt `alternates.canonical` và `openGraph.url` để tuân thủ `PM-001`), nạp `Be Vietnam Pro` (`600`, `700`) + `Inter` (`400`–`700`) qua `next/font/google` (không tải `JetBrains Mono`), script anti-FOUC đồng bộ `<meta name="color-scheme">` + `data-theme`, JSON-LD `Person`, mount `<RouteProgressBar />` và `LocaleProvider`. |
 | `src/app/template.tsx` | Route transition wrapper mỏng bọc `.pf-page-enter` (`220ms` GPU fade-up, opt-in `prefers-reduced-motion: no-preference`, `backwards` fill). |
 | `src/app/globals.css` | Design Tokens **Crisp Daylight Studio** (`:root`, `#FAFAFA` + `#C2410C`/`#0369A1`/`#047857`) và **Deep Carbon-Slate** (`[data-theme="dark"]`, `#0B0E14` + `#FB713C`/`#38BDF8`/`#34D399`), `.hero-atmosphere-mesh`, `--ease-spring: linear(...)`, keyframes GPU, và `@media (forced-colors: active)`. |
-| `src/app/page.tsx` | Server Component trang chủ (ISR 24h), khai báo tường minh `metadata.alternates.canonical = "/"` (`PM-001`), tự động phát hiện ảnh chân dung thật qua `resolvePortraitSrc()`, fetch song song GitHub Stats + danh sách repo công khai và render 7 khối: `HeroStage`, `PortfolioMarqueeBand`, `FeaturedCaseStudies`, `MoreOnGitHub`, `CraftSection`, `JourneySection`, `ContactSection`. |
+| `src/app/page.tsx` | Server Component trang chủ (ISR 24h), khai báo tường minh `metadata.alternates.canonical = "/"` và `metadata.openGraph` (`url: "/"`, `PM-001`), tự động phát hiện ảnh chân dung thật qua `resolvePortraitSrc()`, fetch song song GitHub Stats + danh sách repo công khai và render 7 khối: `HeroStage`, `PortfolioMarqueeBand`, `FeaturedCaseStudies`, `MoreOnGitHub`, `CraftSection`, `JourneySection`, `ContactSection`. |
 | `src/app/projects/[slug]/page.tsx` | Trang phân tích kỹ thuật từng Case Study (`generateStaticParams` + `generateMetadata` với `alternates.canonical` và `openGraph.url` theo từng `/projects/[slug]`) kèm `ReadingProgressBar` cố định dưới Header. |
 | `src/components/ui/BrandMark.tsx` | Pure inline SVG `28×28` (`viewBox="0 0 64 64"`) mang chữ monogram `K` + CAD registration corners + chấm tròn Signal Vermilion, đồng bộ 1:1 hình học và bảng màu với `src/app/icon.svg`, animate thuần CSS GPU không tốn JS runtime. |
 | `src/components/motion/RouteProgressBar.tsx` | Thanh tiến độ chuyển trang `2px` (`z-60`, `top: 0`) điều khiển qua DOM `data-state="idle|loading|done"` + `usePathname()`, `0` React re-render. |
@@ -41,7 +41,7 @@ flowchart LR
 | `src/lib/github.ts` | Fetch thống kê repo GitHub và danh sách `MoreOnGitHub` với `AbortSignal.timeout(5000)`, ISR `revalidate: 86400`, và fallback xác minh (`85 / 7`) khi gặp rate-limit. |
 | `src/app/icon.svg` | SVG Favicon (`viewBox="0 0 64 64"`, `rx="14"`) đồng bộ 1:1 monogram `K` + CAD registration corners + chấm Signal Vermilion với `<BrandMark />`, nhúng `@media (prefers-color-scheme: dark)` chuyển `#09090B/#FAFAFA` ↔ `#181E2B/#F4F4F5`. |
 | `src/app/opengraph-image.tsx`, `robots.ts`, `sitemap.ts`, `api/health/route.ts` | Sinh ảnh OpenGraph 1200×630 theo bảng màu Crisp Daylight Studio (kèm `VN.ITJobs v2`, `ChemVerse VN`, `85+ Stars`, `1,050+ Automated Tests`), `robots.txt`, `sitemap.xml`, và healthcheck `200 OK`. |
-| `tests/unit/architecture.guard.test.ts` | Bộ Studio Architecture Guardrails chạy tĩnh trong `pnpm test`, khóa 5 bài học postmortem (`PM-001`, `PM-005`, `PM-007`, `PM-008`, `PM-010`) — gồm chặn `alternates.canonical` ở root `layout.tsx` và rò rỉ tài liệu nội bộ/handle cũ. |
+| `tests/unit/architecture.guard.test.ts` | Bộ Studio Architecture Guardrails chạy tĩnh trong `pnpm test`, khóa 7 bài học postmortem (`PM-001`, `PM-005`, `PM-007`, `PM-008`, `PM-010`, `PM-011`, `PM-013`) — gồm chặn `alternates.canonical` & `openGraph.url` ở root `layout.tsx`, rò rỉ tài liệu nội bộ/handle cũ, timeout/retry Gemini, SQL extension schema, Supabase key, `postgres.js` pooler và Server Action boundary. |
 | `next.config.ts` | Security Headers (CSP, HSTS, X-Frame-Options, X-Content-Type-Options, Referrer-Policy, Permissions-Policy) và cấu hình tối ưu ảnh AVIF/WebP. |
 
 ---
@@ -70,7 +70,7 @@ flowchart LR
 ### Các lớp bảo vệ hiện tại
 - **Zero-DB / Zero-Form Attack Surface:** Không có database, không có form nhận dữ liệu công khai, không xử lý mật khẩu hay session cookie — triệt tiêu SQLi, CSRF và spam bot.
 - **HTTP Security Headers (`next.config.ts`):** `Content-Security-Policy`, `Strict-Transport-Security` (2 năm + preload), `X-Frame-Options: DENY`, `X-Content-Type-Options: nosniff`, `Referrer-Policy`, `Permissions-Policy`, tắt `X-Powered-By`.
-- **Data, SEO & Architecture Guardrails:** Zod schemas + `tests/unit/data-integrity.test.ts` (chặn lệch key VI/EN, chặn em-dash `—` / spaced en-dash ` – `, chặn handle cũ `giakiet22102006`) kết hợp `tests/unit/architecture.guard.test.ts` (khóa `PM-001` canonical per route cùng các guardrail tĩnh `PM-005`/`PM-007`/`PM-008`/`PM-010`).
+- **Data, SEO & Architecture Guardrails:** Zod schemas + `tests/unit/data-integrity.test.ts` (chặn lệch key VI/EN, chặn em-dash `—` / spaced en-dash ` – `, ép chuẩn định danh thống nhất `giakietdev` không sót handle cũ) kết hợp `tests/unit/architecture.guard.test.ts` (khóa đủ 7 guardrail tĩnh `PM-001`, `PM-005`, `PM-007`, `PM-008`, `PM-010`, `PM-011`, `PM-013`).
 
 ### Điểm nghẽn nếu mở rộng & hướng xử lý
 - **GitHub API Rate Limit (60 req/giờ không token):** Với ISR 24h hầu như không chạm trần; nếu mở rộng nhiều repo hơn về sau, bổ sung `GITHUB_TOKEN` (read-only public scope) trên Vercel Environment Variables để nâng lên 5,000 req/giờ.
