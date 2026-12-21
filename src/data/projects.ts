@@ -19,8 +19,8 @@ export const projects: ProjectCaseStudy[] = ProjectCaseStudySchema.array().parse
       en: "Tour booking platform featuring multi-filter itinerary search, last-minute deals, wishlist and checkout flows, VietQR payment, and an AI travel assistant.",
     },
     summary: {
-      vi: "Xây dựng trọn vẹn từ giao diện khám phá tour độ tin cậy cao với nhận diện 3B, Member Splash 60fps và AI streaming (@google/genai) đến lược đồ PostgreSQL/Prisma chuẩn hóa SSOT (v1.1.0), bảo chứng bởi 186 Vitest unit tests, 133 kịch bản 5-Tier API E2E, 4 Playwright browser E2E specs và benchmark EXPLAIN (ANALYZE, BUFFERS).",
-      en: "Built end-to-end from a high-trust travel storefront with adaptive 3B branding, 60fps Member Splash, and @google/genai SSE streaming to a modular SSOT PostgreSQL/Prisma data layer (v1.1.0), backed by 186 Vitest unit tests, 133 5-Tier API E2E cases, 4 Playwright browser E2E specs, and EXPLAIN (ANALYZE, BUFFERS) benchmarks.",
+      vi: "Xây dựng trọn vẹn từ giao diện khám phá tour độ tin cậy cao với nhận diện 3B, Member Splash 60fps và AI streaming (@google/genai) đến lược đồ PostgreSQL/Prisma chuẩn hóa SSOT (v1.1.0), bảo chứng bởi 202 Vitest unit tests (13 files), 133 kịch bản 5-Tier API E2E, 4 Playwright browser E2E specs và benchmark EXPLAIN (ANALYZE, BUFFERS).",
+      en: "Built end-to-end from a high-trust travel storefront with adaptive 3B branding, 60fps Member Splash, and @google/genai SSE streaming to a modular SSOT PostgreSQL/Prisma data layer (v1.1.0), backed by 202 Vitest unit tests (13 files), 133 5-Tier API E2E cases, 4 Playwright browser E2E specs, and EXPLAIN (ANALYZE, BUFFERS) benchmarks.",
     },
     problem: {
       vi: "Các trang đặt tour du lịch thường bị nặng giao diện, khó theo dõi số chỗ còn lại của tour giờ chót và thiếu đồng bộ giữa trạng thái giỏ hàng, mã ưu đãi với dữ liệu đơn đặt chỗ.",
@@ -44,8 +44,8 @@ export const projects: ProjectCaseStudy[] = ProjectCaseStudySchema.array().parse
         en: "Integrated wishlist persistence, booking lookup, VietQR transfer checkout, a streamlined 4-item Mega-Menu with a 60fps Coastal Teal Member Splash Screen, and SSE AI itinerary streaming via the @google/genai Interactions API.",
       },
       {
-        vi: "Xây dựng bộ kiểm thử đa tầng gồm 186 Vitest unit tests, 133 kịch bản 5-Tier API E2E và 4 Playwright browser E2E specs (Desktop & Mobile Chrome), kết hợp đo PostgreSQL EXPLAIN (ANALYZE, BUFFERS) cho 6 truy vấn OTA cốt lõi và modular hóa sạch lớp Backend/Admin/Client theo SSOT.",
-        en: "Built a multi-layer automated suite with 186 Vitest unit tests, 133 5-Tier API E2E cases, and 4 Playwright browser E2E specs (Desktop & Mobile Chrome), alongside PostgreSQL EXPLAIN (ANALYZE, BUFFERS) benchmarks for 6 core OTA queries and modular SSOT architecture across Backend, Admin, and Client layers.",
+        vi: "Xây dựng bộ kiểm thử đa tầng gồm 202 Vitest unit tests (13 files), 133 kịch bản 5-Tier API E2E và 4 Playwright browser E2E specs (Desktop & Mobile Chrome), kết hợp đo PostgreSQL EXPLAIN (ANALYZE, BUFFERS) cho 6 truy vấn OTA cốt lõi và modular hóa sạch lớp Backend/Admin/Client theo SSOT.",
+        en: "Built a multi-layer automated suite with 202 Vitest unit tests (13 files), 133 5-Tier API E2E cases, and 4 Playwright browser E2E specs (Desktop & Mobile Chrome), alongside PostgreSQL EXPLAIN (ANALYZE, BUFFERS) benchmarks for 6 core OTA queries and modular SSOT architecture across Backend, Admin, and Client layers.",
       },
     ],
     architectureDecisions: [
@@ -85,10 +85,10 @@ export const projects: ProjectCaseStudy[] = ProjectCaseStudySchema.array().parse
           vi: "Kiểm thử tự động",
           en: "Automated test suite",
         },
-        value: "319 tests + 4 E2E",
+        value: "335 tests + 4 E2E",
         context: {
-          vi: "Gồm 186 Vitest unit tests, 133 kịch bản 5-Tier API E2E và 4 Playwright browser E2E specs (Desktop & Mobile) chạy kiểm chứng toàn luồng đặt tour (bản v1.1.0).",
-          en: "186 Vitest unit tests, 133 5-Tier API E2E cases, and 4 Playwright browser E2E specs (Desktop & Mobile) verifying end-to-end booking flows (v1.1.0).",
+          vi: "Gồm 202 Vitest unit tests (13 files), 133 kịch bản 5-Tier API E2E và 4 Playwright browser E2E specs (Desktop & Mobile) chạy kiểm chứng toàn luồng đặt tour (bản v1.1.0).",
+          en: "202 Vitest unit tests (13 files), 133 5-Tier API E2E cases, and 4 Playwright browser E2E specs (Desktop & Mobile) verifying end-to-end booking flows (v1.1.0).",
         },
         verified: true,
       },
@@ -147,8 +147,8 @@ export const projects: ProjectCaseStudy[] = ProjectCaseStudySchema.array().parse
       en: "Next-generation IT recruitment platform built on Next.js 16 and PostgreSQL 16 (42 tables with 100% Supabase RLS), integrating Better Auth 2FA, Gemini AI Suite, Blind-Vault Verified Reviews, and 3D Puppet Dev-Bot.",
     },
     summary: {
-      vi: "Vận hành bản v2.9-B trên tên miền vnitjobs.me bằng Next.js 16, Drizzle ORM trên PostgreSQL 16 (Supabase 42 bảng 100% RLS), Better Auth 2FA và Upstash Redis, bảo chứng bởi 521 Vitest tests (69 files) cùng 25 Playwright E2E specs (546 tổng).",
-      en: "Running release v2.9-B live on vnitjobs.me with Next.js 16, Drizzle ORM over PostgreSQL 16 (42 Supabase tables with 100% RLS), Better Auth 2FA, and Upstash Redis, verified by 521 Vitest tests (69 files) plus 25 Playwright E2E specs (546 total).",
+      vi: "Vận hành bản v2.10 trên tên miền vnitjobs.me bằng Next.js 16, Drizzle ORM trên PostgreSQL 16 (Supabase 42 bảng 100% RLS), Better Auth 2FA và Upstash Redis, bảo chứng bởi 552 Vitest tests (73 files trên PG16 thật) cùng 25 Playwright E2E specs (577 tổng).",
+      en: "Running release v2.10 live on vnitjobs.me with Next.js 16, Drizzle ORM over PostgreSQL 16 (42 Supabase tables with 100% RLS), Better Auth 2FA, and Upstash Redis, verified by 552 Vitest tests (73 files against real PG16) plus 25 Playwright E2E specs (577 total).",
     },
     problem: {
       vi: "Thị trường tuyển dụng IT Việt Nam thường thiếu minh bạch ở phần đánh giá doanh nghiệp (dễ bị spam hoặc trả đũa nội bộ), quy trình đối chiếu CV thủ công tốn thời gian, còn kiến trúc đa vai trò nếu không khóa chặt quyền ở tầng cơ sở dữ liệu rất dễ phát sinh rò rỉ dữ liệu giữa ứng viên và nhà tuyển dụng.",
@@ -168,8 +168,8 @@ export const projects: ProjectCaseStudy[] = ProjectCaseStudySchema.array().parse
         en: "Implemented Better Auth 2FA with instant session revocation on Upstash Redis secondary storage, alongside Blind-Vault Verified Reviews separating thin Zod-validated Server Actions from testable service layers to prevent internal RPC parameter exposure.",
       },
       {
-        vi: "Tích hợp Gemini AI Suite (bounded timeout, attempts: 1, deterministic fallback) cùng giao diện tương tác 3D Puppet Dev-Bot, kiểm chứng bởi 521 Vitest tests trên 69 files và 25 Playwright E2E specs (546 tổng) cho bản phát hành v2.9-B trên vnitjobs.me.",
-        en: "Integrated the Gemini AI Suite (bounded timeouts, attempts: 1, deterministic fallback) and an interactive 3D Puppet Dev-Bot, verified by 521 Vitest tests across 69 files plus 25 Playwright E2E specs (546 total) for release v2.9-B on vnitjobs.me.",
+        vi: "Tích hợp Gemini AI Suite (bounded timeout, attempts: 1, deterministic fallback) cùng giao diện tương tác 3D Puppet Dev-Bot, kiểm chứng bởi 552 Vitest tests trên 73 files (PG16 thật) và 25 Playwright E2E specs (577 tổng) cho bản phát hành v2.10 trên vnitjobs.me.",
+        en: "Integrated the Gemini AI Suite (bounded timeouts, attempts: 1, deterministic fallback) and an interactive 3D Puppet Dev-Bot, verified by 552 Vitest tests across 73 files (real PG16) plus 25 Playwright E2E specs (577 total) for release v2.10 on vnitjobs.me.",
       },
     ],
     architectureDecisions: [
@@ -220,10 +220,10 @@ export const projects: ProjectCaseStudy[] = ProjectCaseStudySchema.array().parse
           vi: "Kiểm thử tự động & E2E",
           en: "Automated & E2E tests",
         },
-        value: "521 Vitest + 25 E2E",
+        value: "552 Vitest + 25 E2E",
         context: {
-          vi: "521 Vitest tests trên 69 files (gồm RBAC, RLS và red-team security) cùng 25 Playwright E2E specs (546 tổng).",
-          en: "521 Vitest tests across 69 files (covering RBAC, RLS, and red-team security) plus 25 Playwright E2E specs (546 total).",
+          vi: "552 Vitest tests trên 73 files chạy trên PG16 thật (gồm RBAC, RLS và red-team security) cùng 25 Playwright E2E specs (577 tổng).",
+          en: "552 Vitest tests across 73 files on real PG16 (covering RBAC, RLS, and red-team security) plus 25 Playwright E2E specs (577 total).",
         },
         verified: true,
       },
@@ -246,8 +246,8 @@ export const projects: ProjectCaseStudy[] = ProjectCaseStudySchema.array().parse
         },
         value: "vnitjobs.me",
         context: {
-          vi: "Phiên bản v2.9-B đang hoạt động thực tế với Gemini AI Suite, Blind-Vault Verified Reviews và 3D Puppet Dev-Bot.",
-          en: "Release v2.9-B live on a custom domain with the Gemini AI Suite, Blind-Vault Verified Reviews, and 3D Puppet Dev-Bot.",
+          vi: "Phiên bản v2.10 đang hoạt động thực tế với Gemini AI Suite, Blind-Vault Verified Reviews và 3D Puppet Dev-Bot.",
+          en: "Release v2.10 live on a custom domain with the Gemini AI Suite, Blind-Vault Verified Reviews, and 3D Puppet Dev-Bot.",
         },
         verified: true,
       },
@@ -282,8 +282,8 @@ export const projects: ProjectCaseStudy[] = ProjectCaseStudySchema.array().parse
       en: "Three-portal EdTech platform combining interactive Three.js 3D molecular labs, THPT 2025 exam grading, single-device session locking, live proctoring, Socratic AI, and an MCP server.",
     },
     summary: {
-      vi: "Vận hành Milestone 2 với 41 trang, 58 API routes và 16 Prisma models trên PostgreSQL 16, tích hợp Edge Nonce CSP 128-bit, Upstash Redis REST, Vercel Blob, 196 unit tests (50 suites) và 8/8 Playwright Chromium E2E.",
-      en: "Running Milestone 2 across 41 pages, 58 API routes, and 16 Prisma models on PostgreSQL 16, featuring 128-bit Edge Nonce CSP, Upstash Redis REST, Vercel Blob storage, 196 unit tests (50 suites), and 8/8 Playwright Chromium E2E.",
+      vi: "Vận hành Milestone 2 với 43 trang, 64 API routes và 22 Prisma models trên PostgreSQL 16, tích hợp Edge Nonce CSP 128-bit, Upstash Redis REST, Vercel Blob, 211 unit tests (52 suites) và 8/8 Playwright Chromium E2E.",
+      en: "Running Milestone 2 across 43 pages, 64 API routes, and 22 Prisma models on PostgreSQL 16, featuring 128-bit Edge Nonce CSP, Upstash Redis REST, Vercel Blob storage, 211 unit tests (52 suites), and 8/8 Playwright Chromium E2E.",
     },
     problem: {
       vi: "Học sinh THPT khó hình dung cấu trúc phân tử không gian 3D và luyện đúng cấu trúc đề thi THPT 2025 mới (3 phần chấm lũy tiến), trong khi lớp thi trực tuyến thường thiếu cơ chế chống chia sẻ tài khoản và giám sát gian lận theo thời gian thực.",
@@ -299,16 +299,16 @@ export const projects: ProjectCaseStudy[] = ProjectCaseStudySchema.array().parse
         en: "Built a Three.js 3D molecular studio (58 compounds, Ball-and-Stick / Space-Filling), a 118-element IUPAC periodic table, and an exact rational-fraction Gaussian redox balancer eliminating IEEE-754 floating-point drift.",
       },
       {
-        vi: "Thiết kế 3 cổng RBAC cô lập (41 trang, 58 APIs, 16 Prisma models), động cơ chấm thi THPT 2025 đủ 3 phần kèm bộ phát hiện bẫy từ khóa và Giám thị trực tiếp đẩy ảnh chụp lên Vercel Blob REST (chặn 200 KB trước khi cấp phát buffer).",
-        en: "Architected 3 isolated RBAC portals (41 pages, 58 APIs, 16 Prisma models), a 3-part THPT 2025 exam grading engine with trap detection, and Live Proctoring offloading snapshots via Vercel Blob REST with a strict 200 KB cap.",
+        vi: "Thiết kế 3 cổng RBAC cô lập (43 trang, 64 APIs, 22 Prisma models), động cơ chấm thi THPT 2025 đủ 3 phần kèm bộ phát hiện bẫy từ khóa và Giám thị trực tiếp đẩy ảnh chụp lên Vercel Blob REST (chặn 200 KB trước khi cấp phát buffer).",
+        en: "Architected 3 isolated RBAC portals (43 pages, 64 APIs, 22 Prisma models), a 3-part THPT 2025 exam grading engine with trap detection, and Live Proctoring offloading snapshots via Vercel Blob REST with a strict 200 KB cap.",
       },
       {
         vi: "Gia cố bảo mật Edge: WebCrypto HS256 JWT, Nonce CSP 128-bit sinh mới mỗi request, Khóa phiên 1 thiết bị với luồng SSE Kick-out + Upstash Redis REST và giám sát lỗi Sentry HTTP Envelope không cần SDK nặng.",
         en: "Hardened Edge security with WebCrypto HS256 JWTs, per-request 128-bit Nonce CSP, Single-Device Session Locking via SSE Kick-out and Upstash Redis REST, plus zero-SDK Sentry HTTP Envelope observability.",
       },
       {
-        vi: "Mở sẵn tri thức Hóa học cho AI Agent qua Streamable HTTP MCP Server (/.well-known/mcp), đặc tả OpenAPI 3.1, CLI npx chemverse-vn, Docker standalone cùng 196 unit tests (50 suites) và 8/8 Playwright Chromium E2E trên GitHub Actions CI.",
-        en: "Exposed machine-readable chemistry tooling via a Streamable HTTP MCP Server (/.well-known/mcp), OpenAPI 3.1 spec, npx chemverse-vn CLI, Docker standalone builds, 196 unit tests (50 suites), and 8/8 Playwright Chromium E2E in GitHub Actions CI.",
+        vi: "Mở sẵn tri thức Hóa học cho AI Agent qua Streamable HTTP MCP Server (/.well-known/mcp), đặc tả OpenAPI 3.1, CLI npx chemverse-vn, Docker standalone cùng 211 unit tests (52 suites) và 8/8 Playwright Chromium E2E trên GitHub Actions CI.",
+        en: "Exposed machine-readable chemistry tooling via a Streamable HTTP MCP Server (/.well-known/mcp), OpenAPI 3.1 spec, npx chemverse-vn CLI, Docker standalone builds, 211 unit tests (52 suites), and 8/8 Playwright Chromium E2E in GitHub Actions CI.",
       },
     ],
     architectureDecisions: [
@@ -348,10 +348,10 @@ export const projects: ProjectCaseStudy[] = ProjectCaseStudySchema.array().parse
           vi: "Kiểm thử tự động",
           en: "Automated tests",
         },
-        value: "196 unit + 8 E2E",
+        value: "211 unit + 8 E2E",
         context: {
-          vi: "196 unit tests trên 50 suites mock hoàn toàn DB cùng 8/8 Playwright Chromium E2E chạy trong GitHub Actions CI (Milestone 2).",
-          en: "196 database-mocked unit tests across 50 suites plus 8/8 Playwright Chromium E2E specs verified in GitHub Actions CI (Milestone 2).",
+          vi: "211 unit tests trên 52 suites mock hoàn toàn DB cùng 8/8 Playwright Chromium E2E chạy trong GitHub Actions CI (Milestone 2).",
+          en: "211 database-mocked unit tests across 52 suites plus 8/8 Playwright Chromium E2E specs verified in GitHub Actions CI (Milestone 2).",
         },
         verified: true,
       },
@@ -360,10 +360,10 @@ export const projects: ProjectCaseStudy[] = ProjectCaseStudySchema.array().parse
           vi: "Quy mô hệ thống",
           en: "Full-stack scope",
         },
-        value: "41 pages · 58 APIs",
+        value: "43 pages · 64 APIs",
         context: {
-          vi: "Kiến trúc 3 cổng RBAC, 16 Prisma models trên PostgreSQL 16, phòng phân tử 3D WebGL và chuẩn MCP/OpenAPI 3.1.",
-          en: "Three RBAC portals, 16 Prisma models on PostgreSQL 16, interactive WebGL 3D labs, and MCP/OpenAPI 3.1 agent endpoints.",
+          vi: "Kiến trúc 3 cổng RBAC, 22 Prisma models trên PostgreSQL 16, phòng phân tử 3D WebGL và chuẩn MCP/OpenAPI 3.1.",
+          en: "Three RBAC portals, 22 Prisma models on PostgreSQL 16, interactive WebGL 3D labs, and MCP/OpenAPI 3.1 agent endpoints.",
         },
         verified: true,
       },

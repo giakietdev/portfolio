@@ -76,7 +76,7 @@ export default function OpenGraphImage() {
             color: "#52525B",
           }}
         >
-          <span>HCMUTE K24 · 1,050+ Automated Tests · Ho Chi Minh City</span>
+          <span>HCMUTE K24 · 1,150+ Automated Tests · Ho Chi Minh City</span>
           <span style={{ color: "#C2410C", fontWeight: 600 }}>
             giakiet2210.work@gmail.com
           </span>

@@ -37,9 +37,9 @@ export const en: Dictionary = {
     educationLabel: "Education",
     educationValue: "K24 CS · HCMUTE",
     verificationLabel: "Verified test coverage",
-    verificationValue: "1,050+ Automated Tests",
-    verificationNote: "1,090+ tests & E2E across VN.ITJobs v2, TravelVN, ChemVerse VN, and Portfolio",
-    floatingMetricTests: "1,090+ Tests",
+    verificationValue: "1,150+ Automated Tests",
+    verificationNote: "1,170+ tests & E2E across VN.ITJobs v2, TravelVN, ChemVerse VN, and Portfolio",
+    floatingMetricTests: "1,170+ Tests",
     floatingMetricDatabase: "42 Tables · 100% RLS",
   },
   marquee: {
@@ -47,7 +47,7 @@ export const en: Dictionary = {
     skillsLabel: "Core technologies used in production",
     proofLabel: "Verified engineering proof metrics",
     proofItems: [
-      "1,090+ Automated Tests & E2E",
+      "1,170+ Automated Tests & E2E",
       "42 PostgreSQL Tables · 100% RLS",
       "24h GitHub ISR Sync",
       "WCAG AA Contrast Verified",

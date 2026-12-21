@@ -33,9 +33,9 @@ export const vi: Dictionary = {
     educationLabel: "Học vấn",
     educationValue: "K24 CNTT · HCMUTE",
     verificationLabel: "Kiểm thử tự động",
-    verificationValue: "1,050+ Automated Tests",
-    verificationNote: "1,090+ tests & E2E trên VN.ITJobs v2, TravelVN, ChemVerse VN và Portfolio",
-    floatingMetricTests: "1,090+ Tests",
+    verificationValue: "1,150+ Automated Tests",
+    verificationNote: "1,170+ tests & E2E trên VN.ITJobs v2, TravelVN, ChemVerse VN và Portfolio",
+    floatingMetricTests: "1,170+ Tests",
     floatingMetricDatabase: "42 Tables · 100% RLS",
   },
   marquee: {
@@ -43,7 +43,7 @@ export const vi: Dictionary = {
     skillsLabel: "Dải công nghệ cốt lõi đang sử dụng",
     proofLabel: "Dải chỉ số kỹ thuật đã kiểm chứng",
     proofItems: [
-      "1,090+ Kiểm thử & E2E",
+      "1,170+ Kiểm thử & E2E",
       "42 bảng PostgreSQL · 100% RLS",
       "Đồng bộ GitHub ISR 24h",
       "Tương phản chuẩn WCAG AA",
