@@ -36,7 +36,6 @@ export const metadata: Metadata = {
     type: "website",
     locale: "vi_VN",
     alternateLocale: ["en_US"],
-    url: siteUrl,
     siteName: "Nguyễn Gia Kiệt",
     title: vi.meta.title,
     description: vi.meta.description,

@@ -30,10 +30,12 @@ export async function generateMetadata({
       canonical: `/projects/${project.slug}`,
     },
     openGraph: {
+      type: "article",
+      locale: "vi_VN",
+      siteName: "Nguyễn Gia Kiệt",
       title: `${project.name} | Nguyễn Gia Kiệt`,
       description: project.tagline.vi,
       url: `/projects/${project.slug}`,
-      type: "article",
     },
   };
 }

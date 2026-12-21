@@ -6,6 +6,7 @@ import { HeroStage } from "@/components/sections/HeroStage";
 import { JourneySection } from "@/components/sections/JourneySection";
 import { MoreOnGitHub } from "@/components/sections/MoreOnGitHub";
 import { PortfolioMarqueeBand } from "@/components/sections/PortfolioMarqueeBand";
+import { vi } from "@/data/locales/vi";
 import { profile } from "@/data/profile";
 import { projects } from "@/data/projects";
 import { resolvePortraitSrc } from "@/lib/assets";
@@ -17,6 +18,15 @@ export const revalidate = 86_400;
 export const metadata: Metadata = {
   alternates: {
     canonical: "/",
+  },
+  openGraph: {
+    type: "website",
+    locale: "vi_VN",
+    alternateLocale: ["en_US"],
+    url: "/",
+    siteName: "Nguyễn Gia Kiệt",
+    title: vi.meta.title,
+    description: vi.meta.description,
   },
 };
 

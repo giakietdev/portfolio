@@ -104,6 +104,12 @@ test.describe("Portfolio E2E verification", () => {
     expect(homeCanonical).toBeTruthy();
     expect(new URL(homeCanonical!, "http://localhost:3000").pathname).toBe("/");
 
+    const homeOgUrl = await page
+      .locator('meta[property="og:url"]')
+      .getAttribute("content");
+    expect(homeOgUrl).toBeTruthy();
+    expect(new URL(homeOgUrl!, "http://localhost:3000").pathname).toBe("/");
+
     await page.goto("/projects/vn-itjobs");
     await expect(page.getByRole("heading", { level: 1 })).toHaveText("VN.ITJobs v2");
 
