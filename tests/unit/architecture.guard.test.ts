@@ -836,10 +836,29 @@ function evaluatePromiseRaceTimeout(
   };
 }
 
+function hasInteractionsBoundedRetry(maskedArgs: string, codeArgs: string): boolean {
+  if (/\bmaxRetries\s*:\s*0\b/.test(maskedArgs)) return true;
+  if (/\bgetGeminiRequestOptions\s*\(/.test(maskedArgs)) return true;
+
+  const retriesPropRe = /\bretries\s*:\s*\{/g;
+  let match: RegExpExecArray | null;
+  while ((match = retriesPropRe.exec(maskedArgs)) !== null) {
+    const braceStart = match.index + match[0].length - 1;
+    const braceEnd = findMatchingDelimiter(maskedArgs, braceStart, "{", "}");
+    const retriesBlock = codeArgs.slice(braceStart, braceEnd + 1);
+    if (/\bstrategy\s*:\s*["']none["']/.test(retriesBlock)) {
+      return true;
+    }
+  }
+  return false;
+}
+
 /**
  * PM-007: Every `@google/genai` runtime API call and client factory must configure a
  * bounded timeout (`<= 10000ms` when numeric), real timer backing for `Promise.race`,
- * and bounded retry policy (`retryOptions: { attempts: 1 }`).
+ * bounded constructor retry policy (`retryOptions: { attempts: 1 }` or `0`), and
+ * explicit retry opt-out on `.interactions.create(...)` (`maxRetries: 0`,
+ * `retries: { strategy: "none" }`, or `getGeminiRequestOptions(...)`).
  */
 export function checkPm007GeminiTimeout(repoRoot: string): GuardViolation[] {
   const files = collectSourceFiles(repoRoot);
@@ -850,7 +869,8 @@ export function checkPm007GeminiTimeout(repoRoot: string): GuardViolation[] {
   const explicitWrapperRe = /\b(?:with|raceWith|runWith|executeWith)Timeout\s*\(/g;
   const promiseRaceRe = /\bPromise\s*\.\s*race\s*\(/g;
   const ctorRe = /\bnew\s+GoogleGenAI\s*\(/g;
-  const retryOptionsRe = /\bretryOptions\s*:\s*\{[^}]*\battempts\s*:\s*1\b/;
+  const retryOptionsRe = /\bretryOptions\s*:\s*\{[^}]*\battempts\s*:\s*(?:0|1)\b/;
+  const interactionsCallPrefixRe = /^\.\s*interactions\s*\.\s*create\s*\(/;
   const specificApiCallRe =
     /\.\s*interactions\s*\.\s*create\s*\(|\.\s*models\s*\.\s*(?:generateContent|generateContentStream|embedContent|generateImages|generateVideos)\s*\(/g;
   const chatsCallRe = /\.\s*chats\s*\.\s*create\s*\(/g;
@@ -941,12 +961,13 @@ export function checkPm007GeminiTimeout(repoRoot: string): GuardViolation[] {
       ctors.length > 0 && ctors.every((c) => c.hasTimeout && c.hasBoundedRetry);
 
     // 3. Collect all runtime API invocations in the file
-    const apiCalls: Array<{ index: number; openIdx: number }> = [];
+    const apiCalls: Array<{ index: number; openIdx: number; isInteractionsCreate: boolean }> = [];
     specificApiCallRe.lastIndex = 0;
     while ((match = specificApiCallRe.exec(masked)) !== null) {
       apiCalls.push({
         index: match.index,
         openIdx: match.index + match[0].length - 1,
+        isInteractionsCreate: interactionsCallPrefixRe.test(match[0]),
       });
     }
     if (mentionsGenAi) {
@@ -955,65 +976,87 @@ export function checkPm007GeminiTimeout(repoRoot: string): GuardViolation[] {
         apiCalls.push({
           index: match.index,
           openIdx: match.index + match[0].length - 1,
+          isInteractionsCreate: false,
+        });
+      }
+    }
+
+    // Always verify constructor retry policy (even when file also contains API calls)
+    // and require bounded default timeout on standalone factories.
+    for (const ctor of ctors) {
+      if (ctor.invalidTimeout) continue; // Already reported above
+      if (apiCalls.length === 0 && (!ctor.hasTimeout || !ctor.hasBoundedRetry)) {
+        violations.push({
+          ruleId: "PM-007",
+          file: rel,
+          line: lineNumberAt(code, ctor.index),
+          message:
+            "`new GoogleGenAI(...)` client factory must configure BOTH a bounded timeout (`httpOptions: { timeout }` <= 10000ms) AND `retryOptions: { attempts: 1 }` to prevent serverless retry storms.",
+        });
+      } else if (!ctor.hasBoundedRetry) {
+        violations.push({
+          ruleId: "PM-007",
+          file: rel,
+          line: lineNumberAt(code, ctor.index),
+          message:
+            "`new GoogleGenAI(...)` must configure `httpOptions: { retryOptions: { attempts: 1 } }` (or `attempts: 0`) even when calls in the same file pass per-call timeouts, to prevent silent SDK retry storms.",
         });
       }
     }
 
     // 4. Verify each API call site individually
-    if (apiCalls.length > 0) {
-      for (const call of apiCalls) {
-        const closeIdx = findMatchingDelimiter(masked, call.openIdx, "(", ")");
-        const argsSlice = masked.slice(call.openIdx, closeIdx + 1);
-        const invalidArgTimeout = findInvalidNumericTimeout(argsSlice);
+    for (const call of apiCalls) {
+      const closeIdx = findMatchingDelimiter(masked, call.openIdx, "(", ")");
+      const argsSlice = masked.slice(call.openIdx, closeIdx + 1);
+      const argsCodeSlice = code.slice(call.openIdx, closeIdx + 1);
+      const invalidArgTimeout = findInvalidNumericTimeout(argsSlice);
 
-        if (invalidArgTimeout) {
-          violations.push({
-            ruleId: "PM-007",
-            file: rel,
-            line: lineNumberAt(code, call.openIdx + invalidArgTimeout.offset),
-            message: `\`@google/genai\` call configures timeout ${invalidArgTimeout.value}ms which exceeds the serverless bound (must be 1..${MAX_GEMINI_TIMEOUT_MS}ms).`,
-          });
-          continue;
-        }
-
-        const enclosingWrapper = wrapperSpans.find(
-          (span) => span.start <= call.index && call.index <= span.end
-        );
-        if (enclosingWrapper?.invalidTimeout) {
-          violations.push({
-            ruleId: "PM-007",
-            file: rel,
-            line: lineNumberAt(code, enclosingWrapper.invalidTimeout.index),
-            message: `\`@google/genai\` timeout wrapper uses ${enclosingWrapper.invalidTimeout.value}ms which exceeds the serverless bound (must be 1..${MAX_GEMINI_TIMEOUT_MS}ms).`,
-          });
-          continue;
-        }
-
-        if (allClientsHaveDefaultTimeoutAndRetry) continue;
-
-        if (!callTimeoutConfigRe.test(argsSlice) && !enclosingWrapper) {
-          violations.push({
-            ruleId: "PM-007",
-            file: rel,
-            line: lineNumberAt(code, call.index),
-            message:
-              "`@google/genai` runtime call is missing a bounded timeout (<= 10000ms via `httpOptions.timeout` / `timeout` / `withTimeout` / timer-backed `Promise.race`) or `AbortSignal` / `AbortController`. Also configure `retryOptions: { attempts: 1 }` on serverless paths.",
-          });
-        }
+      if (invalidArgTimeout) {
+        violations.push({
+          ruleId: "PM-007",
+          file: rel,
+          line: lineNumberAt(code, call.openIdx + invalidArgTimeout.offset),
+          message: `\`@google/genai\` call configures timeout ${invalidArgTimeout.value}ms which exceeds the serverless bound (must be 1..${MAX_GEMINI_TIMEOUT_MS}ms).`,
+        });
+        continue;
       }
-    } else if (ctors.length > 0) {
-      // Standalone client factory with no local calls: require BOTH default bounded timeout AND retryOptions
-      for (const ctor of ctors) {
-        if (ctor.invalidTimeout) continue; // Already reported above
-        if (!ctor.hasTimeout || !ctor.hasBoundedRetry) {
-          violations.push({
-            ruleId: "PM-007",
-            file: rel,
-            line: lineNumberAt(code, ctor.index),
-            message:
-              "`new GoogleGenAI(...)` client factory must configure BOTH a bounded timeout (`httpOptions: { timeout }` <= 10000ms) AND `retryOptions: { attempts: 1 }` to prevent serverless retry storms.",
-          });
-        }
+
+      const enclosingWrapper = wrapperSpans.find(
+        (span) => span.start <= call.index && call.index <= span.end
+      );
+      if (enclosingWrapper?.invalidTimeout) {
+        violations.push({
+          ruleId: "PM-007",
+          file: rel,
+          line: lineNumberAt(code, enclosingWrapper.invalidTimeout.index),
+          message: `\`@google/genai\` timeout wrapper uses ${enclosingWrapper.invalidTimeout.value}ms which exceeds the serverless bound (must be 1..${MAX_GEMINI_TIMEOUT_MS}ms).`,
+        });
+        continue;
+      }
+
+      const hasTimeout =
+        allClientsHaveDefaultTimeoutAndRetry ||
+        callTimeoutConfigRe.test(argsSlice) ||
+        Boolean(enclosingWrapper);
+
+      if (!hasTimeout) {
+        violations.push({
+          ruleId: "PM-007",
+          file: rel,
+          line: lineNumberAt(code, call.index),
+          message:
+            "`@google/genai` runtime call is missing a bounded timeout (<= 10000ms via `httpOptions.timeout` / `timeout` / `withTimeout` / timer-backed `Promise.race`) or `AbortSignal` / `AbortController`. Also configure `retryOptions: { attempts: 1 }` on serverless paths.",
+        });
+      }
+
+      if (call.isInteractionsCreate && !hasInteractionsBoundedRetry(argsSlice, argsCodeSlice)) {
+        violations.push({
+          ruleId: "PM-007",
+          file: rel,
+          line: lineNumberAt(code, call.index),
+          message:
+            '`@google/genai` `.interactions.create(...)` defaults to `maxRetries: 4` (ignoring constructor `httpOptions.retryOptions`); pass `maxRetries: 0`, `retries: { strategy: "none" }`, or `getGeminiRequestOptions(...)`.',
+        });
       }
     }
   }
@@ -1787,7 +1830,7 @@ export const metadata = {
     );
   });
 
-  it("PM-007 enforces timeout <= 10000ms, retryOptions attempts: 1, and timer-backed Promise.race", () => {
+  it("PM-007 enforces timeout <= 10000ms, constructor retryOptions, interactions.create maxRetries: 0, and timer-backed Promise.race", () => {
     withTempRepo(
       {
         "src/lib/bad-retry.ts": `
@@ -1808,6 +1851,23 @@ export async function run(ai: GoogleGenAI, fallback: Promise<unknown>) {
   return Promise.race([ai.models.generateContent({ model: "m", contents: "hi" }), fallback]);
 }
 `,
+        "src/lib/bad-ctor-with-call.ts": `
+import { GoogleGenAI } from "@google/genai";
+export async function run(apiKey: string) {
+  const ai = new GoogleGenAI({ apiKey });
+  return ai.interactions.create({ model: "m", input: "hi" }, { timeout_ms: 8000, maxRetries: 0 });
+}
+`,
+        "src/lib/bad-interactions-retry.ts": `
+import { GoogleGenAI } from "@google/genai";
+export async function run(apiKey: string) {
+  const ai = new GoogleGenAI({
+    apiKey,
+    httpOptions: { timeout: 10_000, retryOptions: { attempts: 1 } },
+  });
+  return ai.interactions.create({ model: "m", input: "maxRetries: 0" }, { timeout_ms: 8000 });
+}
+`,
       },
       (tmpRoot) => {
         const violations = checkPm007GeminiTimeout(tmpRoot);
@@ -1815,6 +1875,8 @@ export async function run(ai: GoogleGenAI, fallback: Promise<unknown>) {
         expect(files).toContain("src/lib/bad-retry.ts");
         expect(files).toContain("src/lib/bad-excessive-timeout.ts");
         expect(files).toContain("src/lib/bad-race.ts");
+        expect(files).toContain("src/lib/bad-ctor-with-call.ts");
+        expect(files).toContain("src/lib/bad-interactions-retry.ts");
       }
     );
 
@@ -1834,6 +1896,18 @@ import { GoogleGenAI } from "@google/genai";
 export async function run(ai: GoogleGenAI) {
   const timeoutPromise = new Promise((_, rej) => setTimeout(() => rej(new Error("timeout")), 8000));
   return Promise.race([ai.models.generateContent({ model: "m", contents: "hi" }), timeoutPromise]);
+}
+`,
+        "src/lib/good-interactions.ts": `
+import { GoogleGenAI } from "@google/genai";
+export async function run(apiKey: string, getGeminiRequestOptions: (ms: number) => Record<string, unknown>) {
+  const ai = new GoogleGenAI({
+    apiKey,
+    httpOptions: { timeout: 10_000, retryOptions: { attempts: 1 } },
+  });
+  await ai.interactions.create({ model: "m", input: "a" }, { timeout_ms: 8000, maxRetries: 0 });
+  await ai.interactions.create({ model: "m", input: "b" }, { timeout_ms: 8000, retries: { strategy: "none" } });
+  return ai.interactions.create({ model: "m", input: "c" }, getGeminiRequestOptions(8000));
 }
 `,
       },
