@@ -12,7 +12,7 @@ flowchart LR
     Edge -->|"HIT Static HTML + RSC"| Pages["Pre-rendered Routes (/, /projects/[slug])"]
     Edge -->|"Background ISR (24h TTL)"| GitHubClient["src/lib/github.ts (Node 24 Runtime)"]
     GitHubClient -->|"HTTPS Timeout 5s"| GitHubAPI["GitHub REST API (repos/giakietdev/...)"]
-    GitHubAPI -.->|"403 / 429 / Timeout -> Fallback (85 / 7)"| Pages
+    GitHubAPI -.->|"403 / 429 / Timeout -> Fallback (88 / 7)"| Pages
     Pages -->|"Client Islands & Kinetic Engine"| Islands["RouteProgressBar, Header/BrandMark, HeroStage, PortfolioMarqueeBand, Craft Widgets, CommandPalette"]
     Visitor -->|"GET /api/health"| Health["src/app/api/health/route.ts -> 200 OK JSON"]
 ```
@@ -32,15 +32,15 @@ flowchart LR
 | `src/components/motion/RouteProgressBar.tsx` | Thanh tiến độ chuyển trang `2px` (`z-60`, `top: 0`) điều khiển qua DOM `data-state="idle|loading|done"` + `usePathname()`, `0` React re-render. |
 | `src/components/motion/KineticMarquee.tsx` | Component marquee ngang GPU dùng `translate3d(-50%, 0, 0)`, strip `tabIndex` trên bản clone `aria-hidden`, tự dừng khi `:hover` / `:focus-within` và xếp tĩnh khi `prefers-reduced-motion: reduce`. |
 | `src/components/icons/TechLogo.tsx` | Bộ 12 SVG icon kỹ thuật tự vẽ trên lưới `20×20` (Next.js, React, TypeScript, Tailwind CSS, Node.js, PostgreSQL, MongoDB, Prisma, Docker, Vitest, Playwright, GitHub Actions), 0 network request. |
-| `src/components/sections/HeroStage.tsx` | Hero 2 cột tích hợp xoay vòng 3 cụm song ngữ (reset đồng bộ về `[0]` khi đổi `locale`), nét gạch mực SVG, khung ảnh CAD rAF micro-parallax (`--px`/`--py`), 2 floating pills desktop-only (`1,300+ Tests`, `46 Tables · 100% RLS`) và dải 3 thẻ summary (`1,300+ Automated Tests` / `1,315 tests & E2E`, `Next.js · TypeScript · PostgreSQL · Supabase`). |
+| `src/components/sections/HeroStage.tsx` | Hero 2 cột tích hợp xoay vòng 3 cụm song ngữ (reset đồng bộ về `[0]` khi đổi `locale`), nét gạch mực SVG, khung ảnh CAD rAF micro-parallax (`--px`/`--py`), 2 floating pills desktop-only (`1,300+ Tests`, `46 Tables · 100% RLS`) và dải 3 thẻ summary (`1,300+ Automated Tests` / `1,331 tests & E2E`, `Next.js · TypeScript · PostgreSQL · Supabase`). |
 | `src/components/sections/PortfolioMarqueeBand.tsx` | Dải Dual-Row Kinetic Marquee nằm giữa Hero và Featured Case Studies (hàng 1 Tech Stack `38s`, hàng 2 Verified Proof ngược chiều `46s` gồm `1,300+ Kiểm thử & E2E` và `46 bảng PostgreSQL · 100% RLS`, tự dừng khi hover/focus). |
 | `src/components/sections/CraftSection.tsx` & `widgets/` | Bento 12 cột với `SpotlightCard`, `QueryBenchmarkWidget` (lưu trữ benchmark MongoDB ESR nhánh `v1-final` của VN.ITJobs v1: Emerald IXSCAN `1–5 ms` vs Vermilion COLLSCAN), và `ThemeSwatchWidget` (`Midnight Obsidian`, `WLOP Cosmic`, `Porcelain Daylight`). |
 | `src/components/ui/CommandPalette.tsx` | Bảng lệnh `Ctrl+K` / `⌘K` hỗ trợ tìm kiếm tiếng Việt bỏ dấu (Unicode NFD), điều hướng Case Studies, đổi VI/EN và Light/Dark. |
-| `src/data/schema.ts`, `profile.ts`, `projects.ts` | Single Source of Truth toàn bộ hồ sơ và 4 Case Studies (`TravelVN v1.1.0`, `VN.ITJobs v2 (v2.14-B)`, `ChemVerse VN Milestone 2`, `Antigravity Custom Theme Skill v2.0.1`), kiểm định bằng Zod. |
+| `src/data/schema.ts`, `profile.ts`, `projects.ts` | Single Source of Truth toàn bộ hồ sơ và 4 Case Studies (`TravelVN v1.1.0`, `VN.ITJobs v2 (v2.15)`, `ChemVerse VN Milestone 2`, `Antigravity Custom Theme Skill v2.1.2`), kiểm định bằng Zod. |
 | `src/data/locales/{vi,en}.ts` | Từ điển song ngữ VI/EN ép khớp 100% key bằng TypeScript `Dictionary` và Vitest (`data-integrity.test.ts`). |
-| `src/lib/github.ts` | Fetch thống kê repo GitHub và danh sách `MoreOnGitHub` với `AbortSignal.timeout(5000)`, ISR `revalidate: 86400`, và fallback xác minh (`85 / 7`) khi gặp rate-limit. |
+| `src/lib/github.ts` | Fetch thống kê repo GitHub và danh sách `MoreOnGitHub` với `AbortSignal.timeout(5000)`, ISR `revalidate: 86400`, và fallback xác minh (`88 / 7`) khi gặp rate-limit. |
 | `src/app/icon.svg` | SVG Favicon (`viewBox="0 0 64 64"`, `rx="14"`) đồng bộ 1:1 monogram `K` + CAD registration corners + chấm Signal Vermilion với `<BrandMark />`, nhúng `@media (prefers-color-scheme: dark)` chuyển `#09090B/#FAFAFA` ↔ `#181E2B/#F4F4F5`. |
-| `src/app/opengraph-image.tsx`, `robots.ts`, `sitemap.ts`, `api/health/route.ts` | Sinh ảnh OpenGraph 1200×630 theo bảng màu Crisp Daylight Studio (kèm `VN.ITJobs v2`, `ChemVerse VN`, `85+ Stars`, `1,300+ Automated Tests`), `robots.txt`, `sitemap.xml`, và healthcheck `200 OK`. |
+| `src/app/opengraph-image.tsx`, `robots.ts`, `sitemap.ts`, `api/health/route.ts` | Sinh ảnh OpenGraph 1200×630 theo bảng màu Crisp Daylight Studio (kèm `VN.ITJobs v2`, `ChemVerse VN`, `88+ Stars`, `1,300+ Automated Tests`), `robots.txt`, `sitemap.xml`, và healthcheck `200 OK`. |
 | `tests/unit/architecture.guard.test.ts` | Bộ Studio Architecture Guardrails chạy tĩnh trong `pnpm test`, khóa 7 bài học postmortem (`PM-001`, `PM-005`, `PM-007`, `PM-008`, `PM-010`, `PM-011`, `PM-013`) — gồm chặn `alternates.canonical` & `openGraph.url` ở root `layout.tsx`, rò rỉ tài liệu nội bộ/handle cũ, timeout/retry Gemini, SQL extension schema, Supabase key, `postgres.js` pooler và Server Action boundary. |
 | `next.config.ts` | Security Headers (CSP, HSTS, X-Frame-Options, X-Content-Type-Options, Referrer-Policy, Permissions-Policy) và cấu hình tối ưu ảnh AVIF/WebP. |
 
@@ -56,7 +56,7 @@ flowchart LR
 
 ### Luồng 2: Tải trang chủ & đồng bộ số liệu GitHub (SSG + ISR 24h)
 1. `src/app/page.tsx` khai báo `export const revalidate = 86_400` và chạy `Promise.all` fetch đồng thời stats của `antigravity-custom-theme-skill` và danh sách repo công khai (`MoreOnGitHub`) để tránh server waterfall.
-2. `fetchGitHubRepoStats()` gọi GitHub REST API với `AbortSignal.timeout(5000)`. Nếu thành công, trả `Math.max` với mốc xác minh (`85 / 7`); nếu gặp `403`/`429` hoặc timeout, ghi log cảnh báo và rơi về fallback `85 / 7` mà không vỡ build.
+2. `fetchGitHubRepoStats()` gọi GitHub REST API với `AbortSignal.timeout(5000)`. Nếu thành công, trả `Math.max` với mốc xác minh (`88 / 7`); nếu gặp `403`/`429` hoặc timeout, ghi log cảnh báo và rơi về fallback `88 / 7` mà không vỡ build.
 
 ### Luồng 3: GPU Compositor Kinetic Engine (Zero Pointer Re-Renders)
 1. **Route Transition:** `RouteProgressBar` gắn listener capture-phase trên `document`, chỉ ghi `barRef.current.dataset.state` (`loading` → `done` → `idle`) và chạy `transform: scaleX()` trên compositor; `template.tsx` re-mount nhẹ `220ms` ở mỗi chuyển route.
