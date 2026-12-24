@@ -97,12 +97,12 @@ describe("Portfolio data integrity", () => {
     expect(vnitjobs?.stack).toContain("Supabase RLS");
     expect(vnitjobs?.stack).not.toContain("Express");
     expect(vnitjobs?.stack).not.toContain("MongoDB");
-    expect(vnitjobs?.metrics.some((m) => m.value.includes("695 Vitest + 25 E2E"))).toBe(true);
+    expect(vnitjobs?.metrics.some((m) => m.value.includes("711 Vitest + 25 E2E"))).toBe(true);
     expect(vnitjobs?.metrics.some((m) => m.value.includes("46 tables"))).toBe(true);
     expect(travelvn?.metrics.some((m) => m.value.includes("335 tests + 4 E2E"))).toBe(true);
     expect(chemverse?.metrics.some((m) => m.value.includes("211 unit + 8 E2E"))).toBe(true);
     expect(chemverse?.metrics.some((m) => m.value.includes("43 pages · 64 APIs"))).toBe(true);
-    expect(antigravity?.githubRepo?.fallbackStars).toBe(85);
+    expect(antigravity?.githubRepo?.fallbackStars).toBe(88);
     expect(antigravity?.githubRepo?.fallbackForks).toBe(7);
     expect(vi.hero.verificationValue).toBe("1,300+ Automated Tests");
     expect(en.hero.verificationValue).toBe("1,300+ Automated Tests");

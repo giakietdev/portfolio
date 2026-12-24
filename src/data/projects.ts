@@ -147,16 +147,16 @@ export const projects: ProjectCaseStudy[] = ProjectCaseStudySchema.array().parse
       en: "Bilingual EN/VI IT recruitment platform on Next.js 16 and PostgreSQL 16 (46 tables with 100% Supabase RLS), integrating Smart Job Discovery, IT CV Builder Studio PDF, Better Auth Step-Up 2FA, Gemini AI Suite, Blind-Vault Verified Reviews, and 3D Puppet Dev-Bot.",
     },
     summary: {
-      vi: "Vận hành bản v2.14-B trên tên miền vnitjobs.me bằng Next.js 16, Drizzle ORM trên PostgreSQL 16 (Supabase 46 bảng 100% RLS), Better Auth Step-Up 2FA và Upstash Redis, phủ song ngữ 100% EN/VI (2,585/2,585 keys), IT CV Builder Studio và bảo chứng bởi 695 Vitest tests (93 files trên PG16 thật) cùng 25 Playwright E2E specs (720 tổng).",
-      en: "Running release v2.14-B live on vnitjobs.me with Next.js 16, Drizzle ORM over PostgreSQL 16 (46 Supabase tables with 100% RLS), Better Auth Step-Up 2FA, and Upstash Redis, featuring 100% EN/VI bilingual parity (2,585/2,585 keys), IT CV Builder Studio, and 695 Vitest tests (93 files against real PG16) plus 25 Playwright E2E specs (720 total).",
+      vi: "Vận hành bản v2.15 trên tên miền vnitjobs.me bằng Next.js 16, Drizzle ORM trên PostgreSQL 16 (Supabase 46 bảng 100% RLS), Better Auth Step-Up 2FA và Upstash Redis, phủ song ngữ 100% EN/VI (3,695/3,695 keys, 0 hardcoded VN trên 190/191 .tsx files), tối ưu Server-Sliced i18n giảm 45.5% JS bundle trang chủ (1,257 -> 685.1 KB) và bảo chứng bởi 711 Vitest tests (96 files trên PG16 thật) cùng 25 Playwright E2E specs (736 tổng).",
+      en: "Running release v2.15 live on vnitjobs.me with Next.js 16, Drizzle ORM over PostgreSQL 16 (46 Supabase tables with 100% RLS), Better Auth Step-Up 2FA, and Upstash Redis, featuring 100% EN/VI bilingual parity (3,695/3,695 keys, 0 hardcoded VN across 190/191 .tsx files), Server-Sliced i18n trimming homepage JS by 45.5% (1,257 -> 685.1 KB), and 711 Vitest tests (96 files against real PG16) plus 25 Playwright E2E specs (736 total).",
     },
     problem: {
       vi: "Thị trường tuyển dụng IT Việt Nam thường thiếu minh bạch ở phần đánh giá doanh nghiệp (dễ bị spam hoặc trả đũa nội bộ), quy trình đối chiếu CV thủ công tốn thời gian, còn kiến trúc đa vai trò nếu không khóa chặt quyền ở tầng cơ sở dữ liệu rất dễ phát sinh rò rỉ dữ liệu giữa ứng viên và nhà tuyển dụng.",
       en: "Vietnam IT recruitment suffers from unverified company reviews prone to spam or retaliation, slow manual CV screening, and multi-tenant authorization leaks when role isolation is not enforced down to the database layer.",
     },
     solution: {
-      vi: "Xây dựng kiến trúc Next.js 16 App Router + PostgreSQL 16 (Drizzle ORM) với 46 bảng bật 100% Supabase RLS, Better Auth Step-Up 2FA khóa chống replay trên Upstash Redis, Smart Discovery & GitHub Skill Sync (v2.11), IT CV Builder Studio xuất PDF vector chuẩn ATS (v2.12), song ngữ 100% EN/VI giữ nguyên SEO tiếng Việt (v2.13), vận hành Admin Trust & Safety (v2.14), kết hợp Gemini AI Suite có bounded timeout, Blind-Vault Verified Reviews và 3D Puppet Dev-Bot.",
-      en: "Architected on Next.js 16 App Router and PostgreSQL 16 (Drizzle ORM) across 46 tables enforcing 100% Supabase RLS, Better Auth Step-Up 2FA with Upstash Redis replay locks, Smart Discovery & GitHub Skill Sync (v2.11), ATS-safe vector PDF IT CV Builder Studio (v2.12), 100% EN/VI bilingual coverage preserving Vietnamese SEO (v2.13), and Admin Trust & Safety ops (v2.14), paired with a bounded-timeout Gemini AI Suite, Blind-Vault Verified Reviews, and 3D Puppet Dev-Bot.",
+      vi: "Xây dựng kiến trúc Next.js 16 App Router + PostgreSQL 16 (Drizzle ORM) với 46 bảng bật 100% Supabase RLS, Better Auth Step-Up 2FA khóa chống replay trên Upstash Redis, Smart Discovery & GitHub Skill Sync (v2.11), IT CV Builder Studio xuất PDF vector chuẩn ATS (v2.12), song ngữ 100% EN/VI khóa bằng TypeScript AST guardrail (3,695/3,695 keys, v2.13/v2.14-C), Admin Trust & Safety (v2.14), tối ưu hiệu năng v2.15 (Server-Sliced i18n theo 5 layout, React.cache() fast-path, lazy drawers/splash, bỏ forced reflow), kết hợp Gemini AI Suite có bounded timeout, Blind-Vault Verified Reviews và 3D Puppet Dev-Bot.",
+      en: "Architected on Next.js 16 App Router and PostgreSQL 16 (Drizzle ORM) across 46 tables enforcing 100% Supabase RLS, Better Auth Step-Up 2FA with Upstash Redis replay locks, Smart Discovery & GitHub Skill Sync (v2.11), ATS-safe vector PDF IT CV Builder Studio (v2.12), 100% EN/VI bilingual coverage locked by a TypeScript AST guardrail (3,695/3,695 keys, v2.13/v2.14-C), Admin Trust & Safety ops (v2.14), and v2.15 performance tuning (5-layout Server-Sliced i18n, React.cache() fast-path, lazy drawers/splash, zero forced reflow), paired with a bounded-timeout Gemini AI Suite, Blind-Vault Verified Reviews, and 3D Puppet Dev-Bot.",
     },
     engineeringFocus: [
       {
@@ -172,8 +172,12 @@ export const projects: ProjectCaseStudy[] = ProjectCaseStudySchema.array().parse
         en: "Built IT CV Builder Studio (v2.12) offering 3 ATS-safe vector PDF templates (pdfkit + Roboto), live 1:1 A4 preview, a 5-criteria ATS readability meter, 1-click Per-JD Skill Tailor, and direct Vault storage or PDF export.",
       },
       {
-        vi: "Hoàn thiện song ngữ đối xứng 100% VI/EN (v2.13) đạt 2,585/2,585 keys trên 5/5 shell cùng Bilingual AI Career Copilot lưu bằng cookie giữ nguyên SEO tiếng Việt, kết hợp Gemini AI Suite (bounded timeout, attempts: 1, deterministic fallback) và 3D Puppet Dev-Bot, kiểm chứng bởi 695 Vitest tests trên 93 files (PG16 thật) và 25 Playwright E2E specs (720 tổng) cho bản v2.14-B trên vnitjobs.me.",
-        en: "Delivered 100% symmetric VI/EN localization (v2.13) with 2,585/2,585 keys across 5/5 shells and a Bilingual AI Career Copilot using cookie persistence to preserve Vietnamese SEO, alongside the bounded-timeout Gemini AI Suite (attempts: 1, deterministic fallback) and 3D Puppet Dev-Bot, verified by 695 Vitest tests across 93 files (real PG16) plus 25 Playwright E2E specs (720 total) for release v2.14-B on vnitjobs.me.",
+        vi: "Hoàn thiện song ngữ đối xứng 100% VI/EN (v2.13 và v2.14-C) đạt 3,695/3,695 keys với 0 chuỗi tiếng Việt hardcode trên 190/191 .tsx files qua TypeScript AST guardrail cùng Bilingual AI Career Copilot lưu bằng cookie giữ nguyên SEO tiếng Việt, kết hợp Gemini AI Suite (bounded timeout, attempts: 1, deterministic fallback) và 3D Puppet Dev-Bot, kiểm chứng bởi 711 Vitest tests trên 96 files (PG16 thật) và 25 Playwright E2E specs (736 tổng).",
+        en: "Delivered 100% symmetric VI/EN localization (v2.13 and v2.14-C) with 3,695/3,695 keys and 0 hardcoded Vietnamese strings across 190/191 .tsx files via a TypeScript AST guardrail plus a Bilingual AI Career Copilot using cookie persistence to preserve Vietnamese SEO, alongside the bounded-timeout Gemini AI Suite (attempts: 1, deterministic fallback) and 3D Puppet Dev-Bot, verified by 711 Vitest tests across 96 files (real PG16) plus 25 Playwright E2E specs (736 total).",
+      },
+      {
+        vi: "Tối ưu hiệu năng và tương tác tức thì ở bản v2.15: tách Server-Sliced i18n qua i18n-core.ts (0 JSON theo 5 layout), thêm React.cache() fast-path, tải lười drawers/splash và loại bỏ forced reflow; đo trực tiếp bằng Playwright ghi nhận JS bundle trang chủ giảm 45.5% (1,257 -> 685.1 KB), lượng transfer giảm 44.9% (388.1 -> 213.7 KB), chuyển trang SPA /search -> /jobs/[slug] nhanh hơn 73.5% (365 ms) và / -> /search đạt 94 ms.",
+        en: "Engineered v2.15 Performance & Instant Interaction: split Server-Sliced i18n via i18n-core.ts (0 JSON per 5 layouts), added a React.cache() fast-path, lazy-loaded drawers/splash, and eliminated forced reflows; live Playwright benchmarks measured homepage JS bundle down 45.5% (1,257 -> 685.1 KB), transfer down 44.9% (388.1 -> 213.7 KB), SPA navigation /search -> /jobs/[slug] 73.5% faster (365 ms), and / -> /search at 94 ms.",
       },
     ],
     architectureDecisions: [
@@ -207,16 +211,16 @@ export const projects: ProjectCaseStudy[] = ProjectCaseStudySchema.array().parse
       },
       {
         title: {
-          vi: "Song ngữ EN/VI theo cookie (giữ nguyên SEO tiếng Việt), Personalized Feed 0 LLM tokens và PDF vector bằng pdfkit",
-          en: "Cookie-based EN/VI localization (preserving Vietnamese SEO), zero-token Personalized Feed, and vector PDFs via pdfkit",
+          vi: "Server-Sliced i18n theo cookie (i18n-core.ts 0 JSON, 3,695 keys), React.cache() fast-path, Personalized Feed 0 LLM tokens và PDF vector bằng pdfkit",
+          en: "Cookie-based Server-Sliced i18n (i18n-core.ts 0 JSON, 3,695 keys), React.cache() fast-path, zero-token Personalized Feed, and vector PDFs via pdfkit",
         },
         rationale: {
-          vi: "Chuyển ngôn ngữ bằng cookie tránh nhân đôi URL và giữ trọn thứ hạng SEO tiếng Việt; chấm điểm Personalized Job Feed thuần SQL/trọng số giúp 0 chi phí LLM token, còn pdfkit nhúng Roboto xuất PDF vector chuẩn ATS không phụ thuộc headless browser nặng nề.",
-          en: "Cookie-based locale switching avoids duplicate URL trees and preserves Vietnamese SEO equity; deterministic SQL/weight scoring keeps Personalized Job Feed at 0 LLM tokens, while pdfkit with embedded Roboto generates crisp ATS-safe vector PDFs without heavy headless-browser workers.",
+          vi: "Chuyển ngôn ngữ bằng cookie giữ nguyên thứ hạng SEO tiếng Việt; tách từ điển Server-Sliced i18n qua i18n-core.ts (0 JSON theo 5 layout) kết hợp React.cache() fast-path, lazy drawers/splash và bỏ forced reflow giúp giảm 45.5% JS bundle (1,257 -> 685.1 KB), giảm 44.9% transfer (388.1 -> 213.7 KB) và đưa chuyển trang SPA /search -> /jobs/[slug] xuống 365 ms (-73.5%) và / -> /search còn 94 ms; Personalized Job Feed thuần SQL tốn 0 LLM token còn pdfkit nhúng Roboto xuất PDF vector chuẩn ATS không cần headless browser.",
+          en: "Cookie-based locale switching preserves Vietnamese SEO equity; Server-Sliced i18n via i18n-core.ts (0 JSON across 5 layouts) paired with a React.cache() fast-path, lazy drawers/splash, and zero forced reflows cut homepage JS by 45.5% (1,257 -> 685.1 KB), transfer by 44.9% (388.1 -> 213.7 KB), SPA /search -> /jobs/[slug] to 365 ms (-73.5%), and / -> /search to 94 ms; deterministic SQL scoring keeps Personalized Job Feed at 0 LLM tokens while pdfkit with embedded Roboto generates ATS-safe vector PDFs without headless-browser workers.",
         },
         tradeoff: {
-          vi: "Phải khóa đồng bộ 2,585/2,585 keys qua bài test parity tự động và tự căn chỉnh tọa độ layout PDF trong pdfkit thay vì in HTML bằng Chromium.",
-          en: "Requires automated parity checks across 2,585/2,585 keys and explicit layout geometry in pdfkit rather than printing HTML via Chromium.",
+          vi: "Phải khóa đồng bộ 3,695/3,695 keys qua test parity kèm TypeScript AST guardrail (0 hardcoded VN trên 190/191 .tsx files), phân chia đúng lát cắt namespace cho từng layout và tự căn chỉnh tọa độ PDF trong pdfkit thay vì in HTML bằng Chromium.",
+          en: "Requires automated parity tests across 3,695/3,695 keys plus a TypeScript AST guardrail (0 hardcoded VN across 190/191 .tsx files), disciplined per-layout namespace slicing, and explicit pdfkit geometry instead of Chromium HTML printing.",
         },
       },
     ],
@@ -238,10 +242,10 @@ export const projects: ProjectCaseStudy[] = ProjectCaseStudySchema.array().parse
           vi: "Kiểm thử tự động & E2E",
           en: "Automated & E2E tests",
         },
-        value: "695 Vitest + 25 E2E",
+        value: "711 Vitest + 25 E2E",
         context: {
-          vi: "695 Vitest tests trên 93 files chạy trên PG16 thật (gồm RBAC, RLS, Step-Up 2FA và red-team security) cùng 25 Playwright E2E specs (720 tổng).",
-          en: "695 Vitest tests across 93 files on real PG16 (covering RBAC, RLS, Step-Up 2FA, and red-team security) plus 25 Playwright E2E specs (720 total).",
+          vi: "711 Vitest tests trên 96 files chạy trên PG16 thật (gồm RBAC, RLS, Step-Up 2FA và red-team security) cùng 25 Playwright E2E specs (736 tổng).",
+          en: "711 Vitest tests across 96 files on real PG16 (covering RBAC, RLS, Step-Up 2FA, and red-team security) plus 25 Playwright E2E specs (736 total).",
         },
         verified: true,
       },
@@ -264,8 +268,8 @@ export const projects: ProjectCaseStudy[] = ProjectCaseStudySchema.array().parse
         },
         value: "vnitjobs.me",
         context: {
-          vi: "Phiên bản v2.14-B đang hoạt động thực tế với Smart Discovery, IT CV Builder Studio, song ngữ 100% EN/VI, Admin Trust & Safety, Gemini AI Suite và 3D Puppet Dev-Bot.",
-          en: "Release v2.14-B live on a custom domain with Smart Discovery, IT CV Builder Studio, 100% EN/VI localization, Admin Trust & Safety, Gemini AI Suite, and 3D Puppet Dev-Bot.",
+          vi: "Phiên bản v2.15 đang hoạt động thực tế với Server-Sliced i18n (-45.5% JS), Smart Discovery, IT CV Builder Studio, song ngữ 100% EN/VI (3,695 keys), Admin Trust & Safety, Gemini AI Suite và 3D Puppet Dev-Bot.",
+          en: "Release v2.15 live on a custom domain with Server-Sliced i18n (-45.5% JS), Smart Discovery, IT CV Builder Studio, 100% EN/VI localization (3,695 keys), Admin Trust & Safety, Gemini AI Suite, and 3D Puppet Dev-Bot.",
         },
         verified: true,
       },
@@ -424,66 +428,66 @@ export const projects: ProjectCaseStudy[] = ProjectCaseStudySchema.array().parse
       en: "Creator and sole maintainer",
     },
     tagline: {
-      vi: "Engine tùy biến giao diện v2.0.1 đạt 60fps không dùng live blur qua Chrome DevTools Protocol (CDP), hỗ trợ 5 preset Dark/Light, video wallpaper cục bộ, Ambient FX, Anime Chibi Companions và Studio song ngữ EN/VI (85 stars, 7 forks).",
-      en: "Zero-live-blur 60fps CDP theme engine v2.0.1 and AI Agent Skill featuring 5 Dark/Light presets, local video wallpapers, opt-in Ambient FX, Anime Chibi Companions, and a bilingual EN/VI Studio (85 stars, 7 forks).",
+      vi: "Engine tùy biến giao diện v2.1.2 đạt 60fps không dùng live blur qua Chrome DevTools Protocol (CDP), tích hợp Hybrid Host Bridge (Follow Host & Follow Model < 1 ms), Zero-Recalc Overlay (0.023 ms avg), Scene Presets, 32×32 Pixel-Art + Anime Chibi Companions, video wallpaper cục bộ và Studio song ngữ EN/VI (88 stars, 7 forks).",
+      en: "Zero-live-blur 60fps CDP theme engine v2.1.2 and AI Agent Skill featuring Hybrid Host Bridge (Follow Host & Follow Model < 1 ms), Zero-Recalc Overlay (0.023 ms avg), Scene Presets, 32×32 Pixel-Art + Anime Chibi Companions, local video wallpapers, and a bilingual EN/VI Studio (88 stars, 7 forks).",
     },
     summary: {
-      vi: "Kiến trúc v2.0 chia 7 module runtime biên dịch bằng bundler thuần Node.js >= 22 không phụ thuộc ngoài, tích hợp daemon WebSocket + loopback HTTP 206 media server, CLI chẩn đoán 5 lớp doctor.js và bộ cài 1-click cho Windows, macOS, Linux.",
-      en: "v2.0 modularizes the runtime into 7 engine modules compiled by a zero-dependency Node.js >= 22 bundler, paired with a native WebSocket CDP daemon, loopback HTTP 206 media server, 5-layer doctor.js CLI, and 1-click cross-platform installers.",
+      vi: "Kiến trúc v2.1.2 chia 9 module engine biên dịch thành payload 396 KB (< 400 KB) bằng bundler thuần Node.js >= 22 không phụ thuộc ngoài, đi kèm 37 zero-dep unit tests, OS Kernel IPC Lock (Windows Named Pipe / POSIX Unix Socket), daemon WebSocket + loopback HTTP 206 media server, CLI chẩn đoán 5 lớp doctor.js và bộ cài 1-click đa nền tảng.",
+      en: "v2.1.2 modularizes the runtime into 9 engine modules compiled into a 396 KB (< 400 KB) payload by a zero-dependency Node.js >= 22 bundler, backed by 37 zero-dep unit tests, OS Kernel IPC Lock (Windows Named Pipe / POSIX Unix Socket), a native WebSocket CDP + loopback HTTP 206 media daemon, 5-layer doctor.js CLI, and 1-click cross-platform installers.",
     },
     problem: {
       vi: "Dùng CSS backdrop-filter: blur() trực tiếp trong môi trường Electron gây tụt khung hình mạnh khi cuộn trang, lớp nền tùy chỉnh thường đè hỏng khung trình duyệt nhúng dạng split-view, và các công cụ tùy biến nặng phụ thuộc rất khó bảo trì khi app cập nhật.",
       en: "Applying live CSS backdrop-filter: blur() inside Electron causes severe scroll frame drops, naive custom theme overlays break embedded split-view Chromium panes, and heavy dependency-laden patchers break silently across app updates.",
     },
     solution: {
-      vi: "Thiết kế kiến trúc Zero Live Blur kết xuất sẵn lớp kính trên offscreen canvas (syncPrebakedGlass), đục lỗ split-browser bằng evenodd clip-path, tách 7 module engine (i18n, palette WCAG >= 4.5:1, studio <dialog>, fx_ambient, companion, char_builder, core) chạy qua daemon Node >= 22 thuần và loopback HTTP 206.",
-      en: "Engineered a Zero Live Blur pipeline via pre-baked offscreen canvas textures (syncPrebakedGlass), evenodd clip-path split-browser cutouts, and 7 modular engines (i18n, WCAG >= 4.5:1 palette solver, native <dialog> Studio, opt-in FX, Anime Chibi companions, SVG builder, core) served by a pure Node >= 22 CDP + HTTP 206 daemon.",
+      vi: "Thiết kế kiến trúc Zero Live Blur kết xuất sẵn lớp kính trên offscreen canvas (syncPrebakedGlass) cùng Zero-Recalc Overlay cô lập #agy-glass-layer/#agy-hole-layer bằng contain: strict (0.023 ms avg, nhanh hơn ~1,049× baseline), tích hợp Hybrid Host Bridge (Follow Host + Follow Model accent < 1 ms), Scene Presets (Full Visuals / Deep Focus / Silent Eco), 32×32 Pixel-Art + Anime Chibi companions, 5 preset Dark/Light và tách 9 module engine chạy qua daemon Node >= 22 thuần khóa bằng OS Kernel IPC Lock cùng loopback HTTP 206.",
+      en: "Engineered a Zero Live Blur pipeline with pre-baked offscreen canvas textures (syncPrebakedGlass) and a Zero-Recalc Overlay isolating #agy-glass-layer/#agy-hole-layer via contain: strict (0.023 ms avg, ~1,049× faster than baseline), paired with Hybrid Host Bridge (Follow Host + Follow Model accent < 1 ms), Scene Presets (Full Visuals / Deep Focus / Silent Eco), 32×32 Pixel-Art + Anime Chibi companions, 5 Dark/Light presets, and 9 engine modules served by a pure Node >= 22 CDP + HTTP 206 daemon protected by an OS Kernel IPC Lock.",
     },
     engineeringFocus: [
       {
-        vi: "Tối ưu hiệu năng GPU 60fps: thay toàn bộ live backdrop-filter blur bằng offscreen canvas làm mờ sẵn cùng scrim gradient, và xử lý split-view trình duyệt bằng cơ chế phát hiện vùng nhúng (data-has-browser-hole) cắt evenodd clip-path.",
-        en: "60fps GPU pipeline: replaced live backdrop-filter blur with pre-baked offscreen canvas textures and gradient scrims, plus split-browser detection (data-has-browser-hole) using evenodd clip-path cutouts.",
+        vi: "Tối ưu hiệu năng GPU 60fps & Zero-Recalc Overlay: thay toàn bộ live backdrop-filter blur bằng offscreen canvas làm mờ sẵn (syncPrebakedGlass), cô lập #agy-glass-layer/#agy-hole-layer bằng contain: strict đạt 0.023 ms avg (~1,049× nhanh hơn baseline), và cắt evenodd clip-path cho split-browser (data-has-browser-hole).",
+        en: "60fps GPU pipeline & Zero-Recalc Overlay: replaced live backdrop-filter blur with pre-baked offscreen canvas textures (syncPrebakedGlass), isolated #agy-glass-layer/#agy-hole-layer with contain: strict at 0.023 ms avg (~1,049× faster than baseline), and preserved split-browser panes via evenodd clip-path cutouts (data-has-browser-hole).",
       },
       {
-        vi: "Kiến trúc v2.0 gọn sạch không phụ thuộc ngoài: chia 7 module engine/*.js biên dịch thành IIFE duy nhất bằng scripts/build_payload.mjs (Node >= 22 thuần), hỗ trợ 5 preset Dark/Light, Auto-Match Colors (WCAG >= 4.5:1), Studio <dialog> 3 tab song ngữ EN/VI và xuất/nhập .agytheme.json.",
-        en: "Zero-dependency v2.0 architecture: split into 7 engine/*.js modules compiled to a single IIFE by pure Node >= 22 (scripts/build_payload.mjs), shipping 5 Dark/Light presets, WCAG >= 4.5:1 Auto-Match Colors, a bilingual EN/VI 3-tab <dialog> Studio, and .agytheme.json import/export.",
+        vi: "Kiến trúc v2.1.2 gồm 9 module engine/*.js biên dịch thành IIFE 396 KB (< 400 KB) bằng Node >= 22 thuần (scripts/build_payload.mjs) cùng 37 zero-dep unit tests, tích hợp Hybrid Host Bridge (Follow Host & Follow Model accent < 1 ms), 5 preset Dark/Light, Scene Presets (Full Visuals / Deep Focus / Silent Eco), Auto-Match Colors (WCAG >= 4.5:1), Studio <dialog> song ngữ EN/VI và xuất/nhập .agytheme.json.",
+        en: "Zero-dependency v2.1.2 architecture: 9 engine/*.js modules compiled to a 396 KB (< 400 KB) single IIFE by pure Node >= 22 (scripts/build_payload.mjs) backed by 37 zero-dep unit tests, shipping Hybrid Host Bridge (Follow Host & Follow Model accent < 1 ms), 5 Dark/Light presets, Scene Presets (Full Visuals / Deep Focus / Silent Eco), WCAG >= 4.5:1 Auto-Match Colors, a bilingual EN/VI <dialog> Studio, and .agytheme.json import/export.",
       },
       {
-        vi: "Hỗ trợ video wallpaper cục bộ (.mp4/.webm/animated .webp) qua loopback tokenized HTTP 206 media server (127.0.0.1:0), Opt-in 30fps Ambient Motion FX (mặc định tắt = 0% overhead, tôn trọng prefers-reduced-motion) và 3 gói Anime Chibi Companion 2D + Cel-Shaded SVG Builder.",
-        en: "Added local video wallpapers (.mp4/.webm/animated .webp) via a tokenized loopback HTTP 206 media server (127.0.0.1:0), opt-in 30fps Ambient Motion FX (default OFF = 0% overhead, reduced-motion aware), and 3 2D Anime Chibi Companion packs plus a Cel-Shaded SVG Builder.",
+        vi: "Hỗ trợ video wallpaper cục bộ (.mp4/.webm/animated .webp) qua loopback tokenized HTTP 206 media server (127.0.0.1:0), Opt-in 30fps Ambient Motion FX (mặc định tắt = 0% overhead, tôn trọng prefers-reduced-motion) và hệ thống companion 32×32 Pixel-Art + Anime Chibi 2D kèm Cel-Shaded SVG Builder.",
+        en: "Added local video wallpapers (.mp4/.webm/animated .webp) via a tokenized loopback HTTP 206 media server (127.0.0.1:0), opt-in 30fps Ambient Motion FX (default OFF = 0% overhead, reduced-motion aware), and 32×32 Pixel-Art plus 2D Anime Chibi companions with a Cel-Shaded SVG Builder.",
       },
       {
-        vi: "Đóng gói song song CDP daemon đa hệ điều hành (Windows menu EN/VI & PowerShell, macOS LaunchAgent, Linux systemd), CLI chẩn đoán sức khỏe 5 lớp (scripts/doctor.js) và chuẩn AI Agent Skill (SKILL.md).",
-        en: "Shipped dual packaging as a cross-platform background daemon (bilingual Windows menu & PowerShell, macOS LaunchAgent, Linux systemd), a 5-layer health diagnostic CLI (scripts/doctor.js), and a drop-in AI Agent Skill (SKILL.md).",
+        vi: "Đóng gói daemon CDP chống chạy trùng bằng OS Kernel IPC Lock (Windows Named Pipe / POSIX Unix Socket) trên Windows, macOS LaunchAgent và Linux systemd, kèm CLI chẩn đoán sức khỏe 5 lớp (scripts/doctor.js) và chuẩn AI Agent Skill (SKILL.md).",
+        en: "Packaged a single-instance cross-platform CDP daemon guarded by an OS Kernel IPC Lock (Windows Named Pipe / POSIX Unix Socket) for Windows, macOS LaunchAgent, and Linux systemd, paired with a 5-layer health diagnostic CLI (scripts/doctor.js) and a drop-in AI Agent Skill (SKILL.md).",
       },
     ],
     architectureDecisions: [
       {
         title: {
-          vi: "Pre-baked Offscreen Canvas và Opt-in FX (mặc định OFF) thay vì CSS backdrop-filter: blur() trực tiếp",
-          en: "Pre-baked offscreen canvas and opt-in FX (default OFF) over live CSS backdrop-filter blur",
+          vi: "Pre-baked Offscreen Canvas, Zero-Recalc Overlay (contain: strict) và Hybrid Host Bridge thay vì CSS backdrop-filter: blur() trực tiếp",
+          en: "Pre-baked offscreen canvas, Zero-Recalc Overlay (contain: strict), and Hybrid Host Bridge over live CSS backdrop-filter blur",
         },
         rationale: {
-          vi: "Tránh việc GPU phải tính lại bộ lọc Gaussian blur trên từng frame khi cuộn danh sách dài, đồng thời giữ 0% CPU/GPU idle overhead khi người dùng không bật Ambient Motion FX hoặc Companion.",
-          en: "Eliminates per-frame GPU Gaussian blur recomputation during long scrolls while guaranteeing 0% idle CPU/GPU overhead when Ambient Motion FX and Companions stay off.",
+          vi: "Cô lập lớp kính và lỗ đục split-view trong #agy-glass-layer/#agy-hole-layer với contain: strict chặn style recalculation lan rộng xuống 0.023 ms avg (~1,049× nhanh hơn baseline), đồng thời Hybrid Host Bridge bám màu Follow Host / Follow Model dưới 1 ms và Scene Presets (Full Visuals / Deep Focus / Silent Eco) giữ 0% idle overhead khi tắt FX.",
+          en: "Isolating glass and split-view cutout nodes inside #agy-glass-layer/#agy-hole-layer with contain: strict eliminates cascading style recalculation down to 0.023 ms avg (~1,049× faster than baseline), while Hybrid Host Bridge syncs Follow Host / Follow Model accents in < 1 ms and Scene Presets (Full Visuals / Deep Focus / Silent Eco) keep idle overhead at 0%.",
         },
         tradeoff: {
-          vi: "Cần tái kết xuất canvas mỗi khi người dùng đổi hình nền, kích thước cửa sổ hoặc chế độ sáng/tối thay vì tự động theo CSS thuần.",
-          en: "Requires re-baking the offscreen canvas on wallpaper changes, viewport resizes, or light/dark theme switches.",
+          vi: "Cần tái kết xuất canvas mỗi khi đổi hình nền, kích thước cửa sổ hoặc chế độ sáng/tối và kiểm soát chặt ranh giới lớp overlay thay vì dựa vào CSS cascade tự động.",
+          en: "Requires re-baking the offscreen canvas on wallpaper, viewport, or theme changes and explicitly managing overlay boundaries instead of relying on passive CSS cascading.",
         },
       },
       {
         title: {
-          vi: "Bundler thuần Node >= 22, native WebSocket CDP và loopback HTTP 206 thay vì gói phụ thuộc nặng",
-          en: "Pure Node >= 22 bundler, native WebSocket CDP, and loopback HTTP 206 over heavy npm/Python runtimes",
+          vi: "Bundler 9 module thuần Node >= 22 (396 KB), OS Kernel IPC Lock và loopback HTTP 206 thay vì gói phụ thuộc nặng",
+          en: "Pure Node >= 22 9-module bundler (396 KB), OS Kernel IPC Lock, and loopback HTTP 206 over heavy npm/Python runtimes",
         },
         rationale: {
-          vi: "Loại bỏ hoàn toàn bước npm install và phụ thuộc Python bắt buộc ở v2.0, cho phép cài đặt 1-click trên Windows/macOS/Linux, stream video cục bộ an toàn bằng token và tự chẩn đoán 5 tầng qua scripts/doctor.js.",
-          en: "Eliminates npm install and mandatory Python dependencies in v2.0, enabling 1-click cross-platform setup, tokenized local video streaming, and 5-layer self-diagnostics via scripts/doctor.js.",
+          vi: "Loại bỏ hoàn toàn bước npm install và phụ thuộc Python bắt buộc ở v2.1.2 (payload 396 KB < 400 KB, kiểm chứng bằng 37 zero-dep unit tests), dùng Windows Named Pipe / POSIX Unix Socket chặn xung đột nhiều tiến trình daemon, stream video cục bộ có token qua HTTP 206 và tự chẩn đoán 5 tầng bằng scripts/doctor.js.",
+          en: "Eliminates npm install and mandatory Python dependencies in v2.1.2 (396 KB < 400 KB payload verified by 37 zero-dep unit tests), enforces single-instance daemons via Windows Named Pipe / POSIX Unix Socket locks, streams local videos securely over tokenized HTTP 206, and runs 5-layer self-diagnostics via scripts/doctor.js.",
         },
         tradeoff: {
-          vi: "Yêu cầu môi trường Node >= 22 và tự duy trì bộ bundler, CDP reconnect cùng công cụ kiểm tra (doctor.js, verify_cdp.js) thay vì dùng thư viện bọc sẵn.",
-          en: "Requires Node >= 22 and explicit ownership of the zero-dep bundler, CDP reconnection logic, and diagnostic tooling (doctor.js, verify_cdp.js).",
+          vi: "Yêu cầu môi trường Node >= 22 và tự duy trì bộ bundler, OS IPC lock, CDP reconnect cùng công cụ kiểm tra (doctor.js, verify_cdp.js) thay vì dùng thư viện bọc sẵn.",
+          en: "Requires Node >= 22 and explicit ownership of the zero-dep bundler, OS IPC lock, CDP reconnection logic, and diagnostic tooling (doctor.js, verify_cdp.js).",
         },
       },
     ],
@@ -494,10 +498,10 @@ export const projects: ProjectCaseStudy[] = ProjectCaseStudySchema.array().parse
           vi: "GitHub Stars",
           en: "GitHub Stars",
         },
-        value: "85+",
+        value: "88+",
         context: {
-          vi: "Số liệu tự động đồng bộ từ GitHub API mỗi 24 giờ với mốc dự phòng đã xác minh (bản v2.0.1, giấy phép MIT).",
-          en: "Synced automatically from the GitHub API every 24 hours with a verified fallback (v2.0.1 release, MIT License).",
+          vi: "Số liệu tự động đồng bộ từ GitHub API mỗi 24 giờ với mốc dự phòng đã xác minh (bản v2.1.2, 37 zero-dep tests, giấy phép MIT).",
+          en: "Synced automatically from the GitHub API every 24 hours with a verified fallback (v2.1.2 release, 37 zero-dep tests, MIT License).",
         },
         verified: true,
       },
@@ -528,7 +532,7 @@ export const projects: ProjectCaseStudy[] = ProjectCaseStudySchema.array().parse
     githubRepo: {
       owner: "giakietdev",
       repo: "antigravity-custom-theme-skill",
-      fallbackStars: 85,
+      fallbackStars: 88,
       fallbackForks: 7,
     },
   },

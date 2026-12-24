@@ -34,7 +34,7 @@ export const vi: Dictionary = {
     educationValue: "K24 CNTT · HCMUTE",
     verificationLabel: "Kiểm thử tự động",
     verificationValue: "1,300+ Automated Tests",
-    verificationNote: "1,315 tests & E2E trên VN.ITJobs v2, TravelVN, ChemVerse VN và Portfolio",
+    verificationNote: "1,331 tests & E2E trên VN.ITJobs v2, TravelVN, ChemVerse VN và Portfolio",
     floatingMetricTests: "1,300+ Tests",
     floatingMetricDatabase: "46 Tables · 100% RLS",
   },
@@ -49,7 +49,7 @@ export const vi: Dictionary = {
       "Tương phản chuẩn WCAG AA",
       "Anti-FOUC Sáng / Tối",
       "Atomic Commits & CI Gate",
-      "85+ GitHub Stars Mã nguồn mở",
+      "88+ GitHub Stars Mã nguồn mở",
     ],
   },
   work: {

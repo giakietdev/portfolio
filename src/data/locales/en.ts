@@ -38,7 +38,7 @@ export const en: Dictionary = {
     educationValue: "K24 CS · HCMUTE",
     verificationLabel: "Verified test coverage",
     verificationValue: "1,300+ Automated Tests",
-    verificationNote: "1,315 tests & E2E across VN.ITJobs v2, TravelVN, ChemVerse VN, and Portfolio",
+    verificationNote: "1,331 tests & E2E across VN.ITJobs v2, TravelVN, ChemVerse VN, and Portfolio",
     floatingMetricTests: "1,300+ Tests",
     floatingMetricDatabase: "46 Tables · 100% RLS",
   },
@@ -53,7 +53,7 @@ export const en: Dictionary = {
       "WCAG AA Contrast Verified",
       "Anti-FOUC Light / Dark",
       "Atomic Commits & CI Gates",
-      "85+ GitHub Stars OSS",
+      "88+ GitHub Stars OSS",
     ],
   },
   work: {
