@@ -143,44 +143,48 @@ export const projects: ProjectCaseStudy[] = ProjectCaseStudySchema.array().parse
       en: "Full-Stack Web Engineer",
     },
     tagline: {
-      vi: "Nền tảng tuyển dụng IT thế hệ mới trên Next.js 16 và PostgreSQL 16 (42 bảng 100% Supabase RLS), tích hợp Better Auth 2FA, Gemini AI Suite, Blind-Vault Verified Reviews và 3D Puppet Dev-Bot.",
-      en: "Next-generation IT recruitment platform built on Next.js 16 and PostgreSQL 16 (42 tables with 100% Supabase RLS), integrating Better Auth 2FA, Gemini AI Suite, Blind-Vault Verified Reviews, and 3D Puppet Dev-Bot.",
+      vi: "Nền tảng tuyển dụng IT song ngữ EN/VI trên Next.js 16 và PostgreSQL 16 (46 bảng 100% Supabase RLS), tích hợp Smart Job Discovery, IT CV Builder Studio PDF, Better Auth Step-Up 2FA, Gemini AI Suite, Blind-Vault Verified Reviews và 3D Puppet Dev-Bot.",
+      en: "Bilingual EN/VI IT recruitment platform on Next.js 16 and PostgreSQL 16 (46 tables with 100% Supabase RLS), integrating Smart Job Discovery, IT CV Builder Studio PDF, Better Auth Step-Up 2FA, Gemini AI Suite, Blind-Vault Verified Reviews, and 3D Puppet Dev-Bot.",
     },
     summary: {
-      vi: "Vận hành bản v2.10 trên tên miền vnitjobs.me bằng Next.js 16, Drizzle ORM trên PostgreSQL 16 (Supabase 42 bảng 100% RLS), Better Auth 2FA và Upstash Redis, bảo chứng bởi 552 Vitest tests (73 files trên PG16 thật) cùng 25 Playwright E2E specs (577 tổng).",
-      en: "Running release v2.10 live on vnitjobs.me with Next.js 16, Drizzle ORM over PostgreSQL 16 (42 Supabase tables with 100% RLS), Better Auth 2FA, and Upstash Redis, verified by 552 Vitest tests (73 files against real PG16) plus 25 Playwright E2E specs (577 total).",
+      vi: "Vận hành bản v2.14-B trên tên miền vnitjobs.me bằng Next.js 16, Drizzle ORM trên PostgreSQL 16 (Supabase 46 bảng 100% RLS), Better Auth Step-Up 2FA và Upstash Redis, phủ song ngữ 100% EN/VI (2,585/2,585 keys), IT CV Builder Studio và bảo chứng bởi 695 Vitest tests (93 files trên PG16 thật) cùng 25 Playwright E2E specs (720 tổng).",
+      en: "Running release v2.14-B live on vnitjobs.me with Next.js 16, Drizzle ORM over PostgreSQL 16 (46 Supabase tables with 100% RLS), Better Auth Step-Up 2FA, and Upstash Redis, featuring 100% EN/VI bilingual parity (2,585/2,585 keys), IT CV Builder Studio, and 695 Vitest tests (93 files against real PG16) plus 25 Playwright E2E specs (720 total).",
     },
     problem: {
       vi: "Thị trường tuyển dụng IT Việt Nam thường thiếu minh bạch ở phần đánh giá doanh nghiệp (dễ bị spam hoặc trả đũa nội bộ), quy trình đối chiếu CV thủ công tốn thời gian, còn kiến trúc đa vai trò nếu không khóa chặt quyền ở tầng cơ sở dữ liệu rất dễ phát sinh rò rỉ dữ liệu giữa ứng viên và nhà tuyển dụng.",
       en: "Vietnam IT recruitment suffers from unverified company reviews prone to spam or retaliation, slow manual CV screening, and multi-tenant authorization leaks when role isolation is not enforced down to the database layer.",
     },
     solution: {
-      vi: "Nâng cấp toàn diện lên kiến trúc Next.js 16 App Router + PostgreSQL 16 (Drizzle ORM) với 42 bảng bật 100% Supabase RLS, xác thực Better Auth 2FA kết hợp Upstash Redis secondary storage, bộ công cụ Gemini AI Suite có bounded timeout, đánh giá công ty ẩn danh Blind-Vault Verified Reviews và trợ lý tương tác 3D Puppet Dev-Bot.",
-      en: "Re-architected on Next.js 16 App Router and PostgreSQL 16 (Drizzle ORM) across 42 tables enforcing 100% Supabase RLS, Better Auth 2FA backed by Upstash Redis secondary storage, a bounded-timeout Gemini AI Suite, Blind-Vault Verified Reviews, and an interactive 3D Puppet Dev-Bot.",
+      vi: "Xây dựng kiến trúc Next.js 16 App Router + PostgreSQL 16 (Drizzle ORM) với 46 bảng bật 100% Supabase RLS, Better Auth Step-Up 2FA khóa chống replay trên Upstash Redis, Smart Discovery & GitHub Skill Sync (v2.11), IT CV Builder Studio xuất PDF vector chuẩn ATS (v2.12), song ngữ 100% EN/VI giữ nguyên SEO tiếng Việt (v2.13), vận hành Admin Trust & Safety (v2.14), kết hợp Gemini AI Suite có bounded timeout, Blind-Vault Verified Reviews và 3D Puppet Dev-Bot.",
+      en: "Architected on Next.js 16 App Router and PostgreSQL 16 (Drizzle ORM) across 46 tables enforcing 100% Supabase RLS, Better Auth Step-Up 2FA with Upstash Redis replay locks, Smart Discovery & GitHub Skill Sync (v2.11), ATS-safe vector PDF IT CV Builder Studio (v2.12), 100% EN/VI bilingual coverage preserving Vietnamese SEO (v2.13), and Admin Trust & Safety ops (v2.14), paired with a bounded-timeout Gemini AI Suite, Blind-Vault Verified Reviews, and 3D Puppet Dev-Bot.",
     },
     engineeringFocus: [
       {
-        vi: "Thiết kế 42 bảng PostgreSQL 16 với Drizzle ORM trên Supabase đạt 100% Row Level Security (RLS), tách kiểm tra quyền đa bảng qua hàm SECURITY DEFINER an toàn và dùng node-postgres (pg.Pool) có bounded timeout để chạy ổn định dưới tải cao qua Supavisor Transaction Pooler.",
-        en: "Architected 42 PostgreSQL 16 tables with Drizzle ORM on Supabase enforcing 100% Row Level Security (RLS), isolating cross-table policy checks in SECURITY DEFINER helpers and using node-postgres (pg.Pool) with bounded timeouts for stable Supavisor Transaction Pooler concurrency.",
+        vi: "Thiết kế 46 bảng PostgreSQL 16 với Drizzle ORM trên Supabase đạt 100% RLS và SECURITY DEFINER helpers qua node-postgres (pg.Pool); bổ sung Admin Trust, Safety & Platform Ops (v2.14) gồm Step-Up 2FA (rate-limit, khóa replay Redis SET NX EX, fail-closed 503), Fail-Open Maintenance Mode, Soft Sanctions & Timed Bans, Filter Rules và Blind-Vault Verified Reviews tách Server Action mỏng khỏi Service DI.",
+        en: "Architected 46 PostgreSQL 16 tables with Drizzle ORM on Supabase enforcing 100% RLS and SECURITY DEFINER helpers over node-postgres (pg.Pool); added Admin Trust, Safety & Platform Ops (v2.14) with Step-Up 2FA (rate limiting, Redis SET NX EX replay lock, fail-closed 503), Fail-Open Maintenance Mode, Soft Sanctions & Timed Bans, Filter Rules, and Blind-Vault Verified Reviews separating thin Server Actions from DI services.",
       },
       {
-        vi: "Triển khai xác thực Better Auth 2FA, thu hồi phiên tức thì trên Upstash Redis secondary storage, và cơ chế đánh giá doanh nghiệp xác thực ẩn danh Blind-Vault Verified Reviews tách riêng lớp Server Action mỏng khỏi Service DI để chặn lộ tham số nội bộ.",
-        en: "Implemented Better Auth 2FA with instant session revocation on Upstash Redis secondary storage, alongside Blind-Vault Verified Reviews separating thin Zod-validated Server Actions from testable service layers to prevent internal RPC parameter exposure.",
+        vi: "Triển khai Smart Discovery & GitHub Skill Sync (v2.11): bảng tin việc làm cá nhân hóa không tốn LLM token (Personalized Job Feed), so sánh tối đa 3 vị trí (Job Compare), chuẩn mức lương IT theo P25/Median/P75, bộ phím tắt và thao tác hàng loạt trên 3-Pane ATS, cùng đồng bộ kỹ năng trực tiếp qua GitHub OAuth.",
+        en: "Shipped Smart Discovery & GitHub Skill Sync (v2.11): a zero-LLM-token Personalized Job Feed, side-by-side Job Compare (up to 3 roles), IT Salary Benchmark across P25/Median/P75 percentiles, 3-Pane ATS keyboard shortcuts and bulk ops, plus direct GitHub OAuth Skill Sync.",
       },
       {
-        vi: "Tích hợp Gemini AI Suite (bounded timeout, attempts: 1, deterministic fallback) cùng giao diện tương tác 3D Puppet Dev-Bot, kiểm chứng bởi 552 Vitest tests trên 73 files (PG16 thật) và 25 Playwright E2E specs (577 tổng) cho bản phát hành v2.10 trên vnitjobs.me.",
-        en: "Integrated the Gemini AI Suite (bounded timeouts, attempts: 1, deterministic fallback) and an interactive 3D Puppet Dev-Bot, verified by 552 Vitest tests across 73 files (real PG16) plus 25 Playwright E2E specs (577 total) for release v2.10 on vnitjobs.me.",
+        vi: "Xây dựng IT CV Builder Studio (v2.12) với 3 mẫu PDF vector chuẩn ATS (pdfkit + Roboto), xem trước trực tiếp A4 tỷ lệ 1:1, thước đo khả năng đọc ATS 5 tiêu chí, tinh chỉnh kỹ năng 1 chạm theo từng JD (Per-JD Skill Tailor) và xuất thẳng vào Vault hoặc tải PDF.",
+        en: "Built IT CV Builder Studio (v2.12) offering 3 ATS-safe vector PDF templates (pdfkit + Roboto), live 1:1 A4 preview, a 5-criteria ATS readability meter, 1-click Per-JD Skill Tailor, and direct Vault storage or PDF export.",
+      },
+      {
+        vi: "Hoàn thiện song ngữ đối xứng 100% VI/EN (v2.13) đạt 2,585/2,585 keys trên 5/5 shell cùng Bilingual AI Career Copilot lưu bằng cookie giữ nguyên SEO tiếng Việt, kết hợp Gemini AI Suite (bounded timeout, attempts: 1, deterministic fallback) và 3D Puppet Dev-Bot, kiểm chứng bởi 695 Vitest tests trên 93 files (PG16 thật) và 25 Playwright E2E specs (720 tổng) cho bản v2.14-B trên vnitjobs.me.",
+        en: "Delivered 100% symmetric VI/EN localization (v2.13) with 2,585/2,585 keys across 5/5 shells and a Bilingual AI Career Copilot using cookie persistence to preserve Vietnamese SEO, alongside the bounded-timeout Gemini AI Suite (attempts: 1, deterministic fallback) and 3D Puppet Dev-Bot, verified by 695 Vitest tests across 93 files (real PG16) plus 25 Playwright E2E specs (720 total) for release v2.14-B on vnitjobs.me.",
       },
     ],
     architectureDecisions: [
       {
         title: {
-          vi: "PostgreSQL 16 (Drizzle ORM) với 42 bảng 100% Supabase RLS và pg.Pool thay cho kiến trúc MongoDB v1",
-          en: "PostgreSQL 16 (Drizzle ORM) with 42 tables at 100% Supabase RLS and pg.Pool over v1 MongoDB",
+          vi: "PostgreSQL 16 (Drizzle ORM) với 46 bảng 100% Supabase RLS và pg.Pool thay cho kiến trúc MongoDB v1",
+          en: "PostgreSQL 16 (Drizzle ORM) with 46 tables at 100% Supabase RLS and pg.Pool over v1 MongoDB",
         },
         rationale: {
-          vi: "Mô hình tuyển dụng v2 đòi hỏi ràng buộc quan hệ chặt cho hồ sơ, đánh giá Blind-Vault, tổ chức tuyển dụng và phòng vệ chiều sâu ở tầng DB bằng 100% RLS; dùng node-postgres (pg.Pool) tránh lỗi pipelining qua Supavisor Transaction Pooler trên Vercel Serverless.",
-          en: "v2 workflows require strict relational integrity across candidate profiles, Blind-Vault reviews, and organizations with defense-in-depth at the database layer via 100% RLS; node-postgres (pg.Pool) eliminates extended-query pipelining stalls through Supavisor on Vercel Serverless.",
+          vi: "Mô hình tuyển dụng v2 đòi hỏi ràng buộc quan hệ chặt cho hồ sơ, CV Vault, đánh giá Blind-Vault, tổ chức tuyển dụng và phòng vệ chiều sâu ở tầng DB bằng 100% RLS; dùng node-postgres (pg.Pool) tránh lỗi pipelining qua Supavisor Transaction Pooler trên Vercel Serverless.",
+          en: "v2 workflows require strict relational integrity across candidate profiles, CV Vault records, Blind-Vault reviews, and organizations with defense-in-depth at the database layer via 100% RLS; node-postgres (pg.Pool) eliminates extended-query pipelining stalls through Supavisor on Vercel Serverless.",
         },
         tradeoff: {
           vi: "Tăng kỷ luật viết migration SQL và kiểm thử RLS với role NOBYPASSRLS, đổi lại loại bỏ nguy cơ rò rỉ dữ liệu chéo tenant ngay cả khi tầng ứng dụng có sai sót.",
@@ -189,16 +193,30 @@ export const projects: ProjectCaseStudy[] = ProjectCaseStudySchema.array().parse
       },
       {
         title: {
-          vi: "Better Auth 2FA + Upstash Redis secondary storage và Gemini AI Suite có bounded timeout",
-          en: "Better Auth 2FA on Upstash Redis secondary storage and bounded-timeout Gemini AI Suite",
+          vi: "Better Auth Step-Up 2FA (fail-closed 503 + Redis SET NX EX) song song Fail-Open Maintenance Mode và Gemini AI có bounded timeout",
+          en: "Better Auth Step-Up 2FA (fail-closed 503 + Redis SET NX EX) paired with Fail-Open Maintenance Mode and bounded-timeout Gemini AI",
         },
         rationale: {
-          vi: "Lưu trạng thái phiên trên Upstash Redis giúp thu hồi session tức thì khi khóa tài khoản và giảm tải đọc DB, còn khóa trần timeout với attempts: 1 và fallback giúp các luồng AI không bao giờ treo serverless khi upstream quá tải.",
-          en: "Storing active sessions in Upstash Redis enables immediate revocation on account bans with lower DB read load, while strict timeouts, attempts: 1, and deterministic fallbacks prevent serverless hangs during upstream AI spikes.",
+          vi: "Phân tách rạch ròi chế độ lỗi theo mức rủi ro: thao tác nhạy cảm của Admin buộc fail-closed 503 và khóa chống replay bằng Redis SET NX EX, trong khi cờ bảo trì tự fail-open để không làm sập lưu lượng công khai khi Redis gián đoạn; khóa trần timeout AI với attempts: 1 và fallback giữ serverless không bị treo.",
+          en: "Splits failure semantics by risk tier: privileged Admin actions fail closed (503) with Redis SET NX EX replay locks, while maintenance flags fail open so public traffic never drops on transient Redis errors; strict AI timeouts with attempts: 1 and deterministic fallbacks prevent serverless hangs.",
         },
         tradeoff: {
-          vi: "Phải đồng bộ chặt cơ chế thu hồi phiên trực tiếp trên Redis và duy trì đường fallback rõ ràng cho mọi tính năng AI thay vì trông chờ SDK tự retry.",
-          en: "Requires explicit Redis-layer session revocation and dedicated fallback UX paths instead of relying on implicit SDK retries.",
+          vi: "Phải bảo trì riêng chính sách lỗi cho từng đường dẫn Redis và viết bộ kiểm thử red-team mô phỏng sự cố hạ tầng thay vì dùng chung một lớp cache duy nhất.",
+          en: "Requires explicit per-path Redis failure policies and dedicated red-team outage tests instead of a single uniform cache wrapper.",
+        },
+      },
+      {
+        title: {
+          vi: "Song ngữ EN/VI theo cookie (giữ nguyên SEO tiếng Việt), Personalized Feed 0 LLM tokens và PDF vector bằng pdfkit",
+          en: "Cookie-based EN/VI localization (preserving Vietnamese SEO), zero-token Personalized Feed, and vector PDFs via pdfkit",
+        },
+        rationale: {
+          vi: "Chuyển ngôn ngữ bằng cookie tránh nhân đôi URL và giữ trọn thứ hạng SEO tiếng Việt; chấm điểm Personalized Job Feed thuần SQL/trọng số giúp 0 chi phí LLM token, còn pdfkit nhúng Roboto xuất PDF vector chuẩn ATS không phụ thuộc headless browser nặng nề.",
+          en: "Cookie-based locale switching avoids duplicate URL trees and preserves Vietnamese SEO equity; deterministic SQL/weight scoring keeps Personalized Job Feed at 0 LLM tokens, while pdfkit with embedded Roboto generates crisp ATS-safe vector PDFs without heavy headless-browser workers.",
+        },
+        tradeoff: {
+          vi: "Phải khóa đồng bộ 2,585/2,585 keys qua bài test parity tự động và tự căn chỉnh tọa độ layout PDF trong pdfkit thay vì in HTML bằng Chromium.",
+          en: "Requires automated parity checks across 2,585/2,585 keys and explicit layout geometry in pdfkit rather than printing HTML via Chromium.",
         },
       },
     ],
@@ -220,10 +238,10 @@ export const projects: ProjectCaseStudy[] = ProjectCaseStudySchema.array().parse
           vi: "Kiểm thử tự động & E2E",
           en: "Automated & E2E tests",
         },
-        value: "552 Vitest + 25 E2E",
+        value: "695 Vitest + 25 E2E",
         context: {
-          vi: "552 Vitest tests trên 73 files chạy trên PG16 thật (gồm RBAC, RLS và red-team security) cùng 25 Playwright E2E specs (577 tổng).",
-          en: "552 Vitest tests across 73 files on real PG16 (covering RBAC, RLS, and red-team security) plus 25 Playwright E2E specs (577 total).",
+          vi: "695 Vitest tests trên 93 files chạy trên PG16 thật (gồm RBAC, RLS, Step-Up 2FA và red-team security) cùng 25 Playwright E2E specs (720 tổng).",
+          en: "695 Vitest tests across 93 files on real PG16 (covering RBAC, RLS, Step-Up 2FA, and red-team security) plus 25 Playwright E2E specs (720 total).",
         },
         verified: true,
       },
@@ -232,10 +250,10 @@ export const projects: ProjectCaseStudy[] = ProjectCaseStudySchema.array().parse
           vi: "Cơ sở dữ liệu & Bảo mật RLS",
           en: "Database & RLS security",
         },
-        value: "42 tables · 100% RLS",
+        value: "46 tables · 100% RLS",
         context: {
-          vi: "42 bảng PostgreSQL 16 chuẩn hóa bằng Drizzle ORM trên Supabase với 100% Row Level Security và Better Auth 2FA.",
-          en: "42 PostgreSQL 16 tables modeled with Drizzle ORM on Supabase enforcing 100% Row Level Security and Better Auth 2FA.",
+          vi: "46 bảng PostgreSQL 16 chuẩn hóa bằng Drizzle ORM trên Supabase với 100% Row Level Security và Better Auth Step-Up 2FA.",
+          en: "46 PostgreSQL 16 tables modeled with Drizzle ORM on Supabase enforcing 100% Row Level Security and Better Auth Step-Up 2FA.",
         },
         verified: true,
       },
@@ -246,8 +264,8 @@ export const projects: ProjectCaseStudy[] = ProjectCaseStudySchema.array().parse
         },
         value: "vnitjobs.me",
         context: {
-          vi: "Phiên bản v2.10 đang hoạt động thực tế với Gemini AI Suite, Blind-Vault Verified Reviews và 3D Puppet Dev-Bot.",
-          en: "Release v2.10 live on a custom domain with the Gemini AI Suite, Blind-Vault Verified Reviews, and 3D Puppet Dev-Bot.",
+          vi: "Phiên bản v2.14-B đang hoạt động thực tế với Smart Discovery, IT CV Builder Studio, song ngữ 100% EN/VI, Admin Trust & Safety, Gemini AI Suite và 3D Puppet Dev-Bot.",
+          en: "Release v2.14-B live on a custom domain with Smart Discovery, IT CV Builder Studio, 100% EN/VI localization, Admin Trust & Safety, Gemini AI Suite, and 3D Puppet Dev-Bot.",
         },
         verified: true,
       },
